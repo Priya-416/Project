@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Teacher Management | EduManage</title>
+
+  <!-- Bootstrap + Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+
+  <!-- SweetAlert2 for better confirms -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css">
+
+  <style>
+    /* Page background */
+    body {
+      background: linear-gradient(180deg, #f1f5ff 0%, #f8fafc 100%);
+      transition: background 0.3s ease, color 0.3s ease;
+      color: #212529;
+      font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+
+    /* Container spacing */
+    .container { margin-top: 36px; margin-bottom: 40px; }
+
+    /* Card: glass + soft shadow */
+    .card {
+      border-radius: 12px;
+      box-shadow: 0 8px 30px rgba(20, 30, 60, 0.08);
+      background: rgba(255,255,255,0.9);
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+      overflow: visible;
+    }
+    .card:hover { transform: translateY(-4px); box-shadow: 0 18px 45px rgba(20,30,60,0.12); }
+
+    /* Floating labels color */
+    .form-floating label { color: #495057; }
+
+    /* Inputs */
+    .form-control, .form-select {
+      border-radius: 8px;
+      border: 1px solid #e6eefc;
+      transition: box-shadow 0.18s ease, border-color 0.18s ease;
+      background: #fff;
+    }
+    .form-control:focus, .form-select:focus {
+      box-shadow: 0 6px 20px rgba(13,110,253,0.12);
+      border-color: #0d6efd;
+      outline: none;
+    }
+
+    /* Table style */
+    .table thead { background: linear-gradient(90deg,#0d6efd,#0a58ca); color: #fff; }
+    .table-hover tbody tr:hover { background: rgba(13,110,253,0.04); transform: translateX(0); }
+    .table-responsive { border-radius: 10px; overflow: hidden; }
+
+    /* Buttons */
+    .btn-success {
+      border-radius: 8px;
+      padding: .45rem .9rem;
+      font-weight: 600;
+    }
+
+    /* Add button loading */
+    .btn-loading {
+      position: relative;
+      pointer-events: none;
+      opacity: 0.85;
+    }
+    .btn-loading::after{
+      content: "";
+      position: absolute;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 16px;
+      height: 16px;
+      border: 2px solid rgba(255,255,255,0.9);
+      border-top-color: transparent;
+      border-radius: 50%;
+      animation: spin .8s linear infinite;
+    }
+    @keyframes spin { to { transform: translateY(-50%) rotate(360deg); } }
+
+    /* Highlight matched rows during search */
+    .row-match {
+      background: linear-gradient(90deg, rgba(255,245,157,0.25), rgba(255,255,255,0)) !important;
+      transition: background 0.18s ease;
+    }
+
+    /* Toast container */
+    .toast-container-custom {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      z-index: 2100;
+    }
+
+    /* Footer look */
+    footer {
+      background: linear-gradient(135deg,#0d6efd,#0a58ca);
+      color: white;
+      padding: 20px 0;
+      margin-top: 20px;
+    }
+    footer a { color: rgba(255,255,255,0.9); text-decoration: none; }
+    footer a:hover { color: #ffd54a; }
+
+    /* Back to top */
+    #backToTop {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      box-shadow: 0 6px 18px rgba(18, 38, 63, 0.18);
+      display: none;
+    }
+
+    /* Dark mode */
+    .dark-mode {
+      background: linear-gradient(180deg,#0f1724 0%, #0b1120 100%);
+      color: #e6eefc;
+    }
+    .dark-mode .card { background: rgba(10,12,20,0.6); box-shadow: 0 10px 40px rgba(0,0,0,0.6); }
+    .dark-mode .form-control, .dark-mode .form-select {
+      background: rgba(255,255,255,0.04);
+      color: #e6eefc;
+      border: 1px solid rgba(255,255,255,0.06);
+    }
+    .dark-mode .table thead { background: linear-gradient(90deg,#0b5ed7,#0a3fb7); }
+    .dark-mode footer { background: linear-gradient(135deg,#081028,#122134); }
+
+    /* responsive tweaks */
+    @media (max-width: 575px){
+      .form-floating label { font-size: 0.9rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary sticky-top">
+  <div class="container">
+    <a class="navbar-brand fw-bold" href="index.html">Greenfield College</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav ms-auto me-2">
+        <li class="nav-item"><a class="nav-link" href="Index.html">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="About.html">About</a></li>
+        <li class="nav-item"><a class="nav-link" href="Contact.html">Contact</a></li>
+        <li class="nav-item"><a class="nav-link" href="Login.html">Login</a></li>
+        <li class="nav-item"><a class="nav-link" href="Registration.html">Register</a></li>
+        <li class="nav-item"><a class="nav-link" href="Students.html">Students</a></li>
+        <li class="nav-item"><a class="nav-link active" href="Teachers.html">Teachers</a></li>
+        <li class="nav-item"><a class="nav-link" href="Fees.html">Fees</a></li>
+        <li class="nav-item"><a class="nav-link" href="Exam.html">Exam</a></li>
+        <li class="nav-item"><a class="nav-link" href="Dashboard.html">Dashboard</a></li>
+        <li class="nav-item"><a class="nav-link" href="Admin.html">Admin</a></li>
+      </ul>
+
+      <!-- Dark mode toggle -->
+      <div class="d-flex align-items-center">
+        <button id="darkToggle" class="btn btn-light btn-sm me-2" title="Toggle dark mode">
+          <i class="bi bi-moon-stars"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- Main Container -->
+<div class="container">
+  <div class="card p-4">
+    <h3 class="text-center mb-4">Teacher Management</h3>
+
+    <!-- Teacher Form -->
+    <form id="teacherForm" class="row g-3">
+      <div class="col-md-3 form-floating">
+        <input type="text" class="form-control" id="name" placeholder="Full Name" required>
+        <label for="name">Full Name</label>
+      </div>
+      <div class="col-md-3 form-floating">
+        <input type="email" class="form-control" id="email" placeholder="Email" required>
+        <label for="email">Email</label>
+      </div>
+      <div class="col-md-2 form-floating">
+        <input type="text" class="form-control" id="subject" placeholder="Subject" required>
+        <label for="subject">Subject</label>
+      </div>
+      <div class="col-md-2 form-floating">
+        <input type="number" class="form-control" id="experience" placeholder="Experience" min="0" required>
+        <label for="experience">Experience (Yrs)</label>
+      </div>
+      <div class="col-md-2 form-floating">
+        <input type="tel" class="form-control" id="phone" placeholder="Phone" required>
+        <label for="phone">Phone</label>
+      </div>
+
+      <div class="col-12 d-flex justify-content-end">
+        <button id="addBtn" class="btn btn-success mt-2" type="submit">
+          <i class="bi bi-plus-lg me-1"></i> Add Teacher
+        </button>
+      </div>
+    </form>
+
+    <!-- Search Box -->
+    <div class="mt-4">
+      <input type="text" id="search" class="form-control" placeholder="🔍 Search teachers by name, subject or phone...">
+    </div>
+
+    <!-- Teachers Table -->
+    <div class="table-responsive mt-4">
+      <table class="table table-striped table-hover align-middle">
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Subject</th>
+            <th>Experience</th>
+            <th>Phone</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="teacherTable"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- Footer -->
+<footer class="site-footer mt-5 text-white" style="background: linear-gradient(135deg,#0d6efd,#0a58ca);">
+  <div class="container py-5">
+    <div class="row gy-4">
+      <!-- College Brand -->
+      <div class="col-md-4">
+        <h4 class="fw-bold">Greenfield College</h4>
+        <p class="small text-light">Smart solutions for schools & colleges. Simplify administration and enhance learning experience.</p>
+        <div class="mt-2">
+          <a href="#" class="btn btn-outline-light btn-sm me-1"><i class="bi bi-facebook"></i></a>
+          <a href="#" class="btn btn-outline-light btn-sm me-1"><i class="bi bi-twitter"></i></a>
+          <a href="#" class="btn btn-outline-light btn-sm"><i class="bi bi-linkedin"></i></a>
+        </div>
+      </div>
+
+      <!-- Quick Links -->
+      <div class="col-md-2">
+        <h5>Quick Links</h5>
+        <ul class="list-unstyled small">
+          <li><a href="Index.html" class="text-light">Home</a></li>
+          <li><a href="About.html" class="text-light">About</a></li>
+          <li><a href="Contact.html" class="text-light">Contact</a></li>
+          <li><a href="Dashboard.html" class="text-light">Dashboard</a></li>
+        </ul>
+      </div>
+
+      <!-- Contact Info -->
+      <div class="col-md-3">
+        <h5>Contact Us</h5>
+        <p class="small mb-1"><i class="bi bi-geo-alt-fill"></i> 123, Main Street, City, Country</p>
+        <p class="small mb-1"><i class="bi bi-telephone-fill"></i> <a href="tel:+919876543210" class="text-light">+91 98765 43210</a></p>
+        <p class="small"><i class="bi bi-envelope-fill"></i> <a href="mailto:support@greenfieldcollege.com" class="text-light">support@greenfieldcollege.com</a></p>
+      </div>
+
+      <!-- Newsletter -->
+      <div class="col-md-3">
+        <h5>Newsletter</h5>
+        <p class="small text-light">Subscribe to get latest updates about courses & events.</p>
+        <form class="d-flex gap-2" onsubmit="subscribeNewsletter(event)">
+          <input type="email" class="form-control form-control-sm" placeholder="Your email" required>
+          <button class="btn btn-sm btn-light" type="submit">Subscribe</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Footer Bottom -->
+    <div class="footer-bottom mt-4 pt-3 border-top border-light d-flex flex-column flex-md-row justify-content-between small text-light">
+      <div>© <span id="currentYear"></span> Greenfield College. All Rights Reserved.</div>
+      <div>
+        <a href="#" class="text-light me-2">Privacy</a>|
+        <a href="#" class="text-light mx-2">Terms</a>|
+        <a href="#" class="text-light ms-2">Sitemap</a>
+      </div>
+    </div>
+  </div>
+
+  <button id="backToTop" class="btn btn-primary position-fixed rounded-circle shadow" style="bottom:20px;right:20px;display:none;width:45px;height:45px;font-weight:bold;">↑</button>
+</footer>
+
+
+  <!-- Back to Top Button -->
+  <button id="backToTop" class="btn btn-primary position-fixed rounded-circle shadow" title="Back to top">↑</button>
+</footer>
+
+<!-- Toast container -->
+<div class="toast-container-custom" id="toastContainer"></div>
+
+<!-- Scripts -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+<script>
+  // ---------- initial data & helpers ----------
+  let teachers = JSON.parse(localStorage.getItem("teachers")) || [];
+
+  function saveTeachers() {
+    localStorage.setItem("teachers", JSON.stringify(teachers));
+  }
+
+  // show bootstrap toast (message, type: success|warning|danger)
+  function showToast(message, type = "success") {
+    const container = document.getElementById("toastContainer");
+    const toastId = "t" + Date.now();
+    const bgClass = type === "success" ? "bg-success" : (type === "warning" ? "bg-warning text-dark" : "bg-danger");
+    const html = `
+      <div id="${toastId}" class="toast align-items-center ${bgClass} text-white border-0 mb-2" role="alert" aria-live="assertive" aria-atomic="true">
+        <div class="d-flex">
+          <div class="toast-body">${message}</div>
+          <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button>
+        </div>
+      </div>`;
+    container.insertAdjacentHTML("beforeend", html);
+    const el = document.getElementById(toastId);
+    const bs = new bootstrap.Toast(el);
+    bs.show();
+    setTimeout(() => { try { el.remove(); } catch(e){} }, 4500);
+  }
+
+  // ---------- render table ----------
+  function displayTeachers() {
+    const table = document.getElementById("teacherTable");
+    table.innerHTML = "";
+    teachers.forEach((t, idx) => {
+      const row = document.createElement("tr");
+      row.innerHTML = `
+        <td>${escapeHtml(t.name)}</td>
+        <td>${escapeHtml(t.email)}</td>
+        <td>${escapeHtml(t.subject)}</td>
+        <td>${escapeHtml(t.experience)} Yrs</td>
+        <td>${escapeHtml(t.phone)}</td>
+        <td class="text-nowrap">
+          <button class="btn btn-sm btn-warning me-1" data-idx="${idx}" onclick="editTeacher(${idx})" title="Edit">
+            <i class="bi bi-pencil"></i>
+          </button>
+          <button class="btn btn-sm btn-danger" data-idx="${idx}" onclick="deleteTeacher(${idx})" title="Delete">
+            <i class="bi bi-trash"></i>
+          </button>
+        </td>`;
+      table.appendChild(row);
+    });
+    saveTeachers();
+  }
+
+  // escape html to avoid accidental injection
+  function escapeHtml(str) {
+    if (str === undefined || str === null) return "";
+    return String(str)
+      .replaceAll('&', '&amp;')
+      .replaceAll('<', '&lt;')
+      .replaceAll('>', '&gt;')
+      .replaceAll('"', '&quot;')
+      .replaceAll("'", '&#039;');
+  }
+
+  // ---------- form add ----------
+  const teacherForm = document.getElementById("teacherForm");
+  const addBtn = document.getElementById("addBtn");
+
+  teacherForm.addEventListener("submit", function (e) {
+    e.preventDefault();
+
+    // read values
+    const name = document.getElementById("name").value.trim();
+    const email = document.getElementById("email").value.trim();
+    const subject = document.getElementById("subject").value.trim();
+    const experience = document.getElementById("experience").value.trim();
+    const phone = document.getElementById("phone").value.trim();
+
+    // validation
+    if (!name || !email || !subject || !experience || !phone) {
+      showToast("Please fill all fields.", "warning");
+      return;
+    }
+
+    // simple email pattern
+    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailPattern.test(email)) {
+      showToast("Please enter a valid email.", "warning");
+      return;
+    }
+
+    // show loading state on button
+    addBtn.classList.add("btn-loading");
+    addBtn.setAttribute("disabled", "disabled");
+
+    // simulate small processing delay for UX
+    setTimeout(() => {
+      teachers.push({ name, email, subject, experience, phone });
+      displayTeachers();
+      teacherForm.reset();
+      addBtn.classList.remove("btn-loading");
+      addBtn.removeAttribute("disabled");
+      showToast("Teacher added successfully.", "success");
+    }, 700);
+  });
+
+  // ---------- edit ----------
+  function editTeacher(index) {
+    const t = teachers[index];
+    if (!t) return;
+    // fill form with selected teacher
+    document.getElementById("name").value = t.name;
+    document.getElementById("email").value = t.email;
+    document.getElementById("subject").value = t.subject;
+    document.getElementById("experience").value = t.experience;
+    document.getElementById("phone").value = t.phone;
+
+    // remove from array so when user submits it becomes an update
+    teachers.splice(index, 1);
+    displayTeachers();
+    showToast("You can now edit details and click Add to save changes.", "warning");
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  // ---------- delete (SweetAlert2 confirm) ----------
+  function deleteTeacher(index) {
+    Swal.fire({
+      title: 'Delete teacher?',
+      text: 'This will permanently remove the teacher record.',
+      icon: 'warning',
+      showCancelButton: true,
+      confirmButtonText: 'Yes, delete',
+      cancelButtonText: 'Cancel',
+      confirmButtonColor: '#d33'
+    }).then((result) => {
+      if (result.isConfirmed) {
+        teachers.splice(index, 1);
+        displayTeachers();
+        showToast('Teacher deleted.', 'danger');
+      }
+    });
+  }
+
+  // ---------- search with row highlight ----------
+  const searchInput = document.getElementById("search");
+  searchInput.addEventListener("input", function () {
+    const q = this.value.trim().toLowerCase();
+    const rows = document.querySelectorAll("#teacherTable tr");
+    rows.forEach(row => {
+      row.classList.remove("row-match");
+      const text = row.textContent.toLowerCase();
+      if (!q) {
+        row.style.display = "";
+      } else if (text.includes(q)) {
+        row.style.display = "";
+        row.classList.add("row-match");
+      } else {
+        row.style.display = "none";
+      }
+    });
+  });
+
+  // ---------- dark mode toggle ----------
+  const darkToggle = document.getElementById("darkToggle");
+  darkToggle.addEventListener("click", () => {
+    document.body.classList.toggle("dark-mode");
+    const icon = darkToggle.querySelector("i");
+    if (document.body.classList.contains("dark-mode")) {
+      icon.classList.remove("bi-moon-stars");
+      icon.classList.add("bi-sun");
+      darkToggle.classList.remove("btn-light");
+      darkToggle.classList.add("btn-dark");
+    } else {
+      icon.classList.remove("bi-sun");
+      icon.classList.add("bi-moon-stars");
+      darkToggle.classList.remove("btn-dark");
+      darkToggle.classList.add("btn-light");
+    }
+  });
+
+  // ---------- back to top button ----------
+  const backBtn = document.getElementById('backToTop');
+  window.addEventListener('scroll', () => {
+    backBtn.style.display = window.scrollY > 300 ? 'block' : 'none';
+  });
+  backBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+  // ---------- set year ----------
+  document.getElementById('currentYear')?.textContent = new Date().getFullYear();
+
+  // ---------- initial load ----------
+  displayTeachers();
+</script>
+</body>
+</html>

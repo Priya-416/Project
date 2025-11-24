@@ -1,0 +1,774 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>College Mangement Website</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet"
+    integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM"
+    crossorigin="anonymous"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+    integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+    crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <link rel="stylesheet" href="School.css">
+
+</head>
+
+<body>
+  <div class="container-fluid m-0">
+    <!-- Navbar Start -->
+    <div class="row" style="background-color: #023047; height: 50px;">
+      <p style="text-align: center; color: white; padding-top: 8px;">Your learning journey begins here – now with an
+        exclusive discount!<span style="color: yellow;"> Hurry, offer ends soon!</span></p>
+    </div>vvg
+    <div class="row" style="height: 80px; border-bottom: 2px solid black;">
+      <div class="col-sm-2">
+        <img src="Images/logo-green-black.png" style="padding: 20px;" alt="">
+      </div>
+      <div class="col-sm-8">
+        <nav>
+          <ul>
+            <!-- <li><a href="Index.html">HOME</a></li> -->
+             <li class="nav-item dropdown" >
+              <a class="nav-link dropdown-toggle" href="Index.html" id="navbarDropdown" role="button"
+                data-bs-toggle="dropdown" aria-expanded="false">
+                Home
+              </a></li>
+            <!-- <li><a href="Courses.html">COURSES</a></li> -->
+
+
+            <li class="nav-item dropdown">
+              <a class="nav-link dropdown-toggle" href="Courses.html" id="navbarDropdown" role="button"
+                data-bs-toggle="dropdown" aria-expanded="false">
+                COURSES
+              </a>
+              <ul class="dropdown-menu" aria-labelledby="navbarDropdown">
+                <li><a class="dropdown-item" href="#">Course Grid Layout</a></li>
+                <li><a class="dropdown-item" href="#">Course Filter</a></li>
+                <li><a class="dropdown-item" href="#">Tutor Dashboard</a></li>
+                <li><a class="dropdown-item" href="#">Paid Type Course</a></li>
+                <li><a class="dropdown-item" href="#">Free Type Course </a></li>
+                <li>
+                  <hr class="dropdown-divider">
+                </li>
+                <li><a class="dropdown-item" href="#">Course Details</a></li>
+              </ul>
+            </li>
+            <!-- <li><a href="Pages.html">PAGES</a></li> -->
+
+          <li class="nav-item dropdown">
+  <a class="nav-link dropdown-toggle" href="#" id="pagesDropdown" role="button"
+    data-bs-toggle="dropdown" aria-expanded="false">
+    PAGES
+  </a>
+  <ul class="dropdown-menu" aria-labelledby="pagesDropdown">
+    <li><a class="dropdown-item" href="About.html">About Us</a></li>
+    <li><a class="dropdown-item" href="Our Team.html">Our Team</a></li>
+    <li><a class="dropdown-item" href="Team Single.html">Team Single</a></li>
+
+    <!-- Submenu for Events -->
+    <li class="dropdown-submenu">
+      <a class="dropdown-item dropdown-toggle" href="Event.html">Events</a>
+      <ul class="dropdown-menu">
+        <li><a class="dropdown-item" href="EventGrid.html">Event Grid</a></li>
+        <li><a class="dropdown-item" href="event-single.html">Event Single</a></li>
+      </ul>
+    </li>
+    <li><a class="dropdown-item" href="Zoom.html">Zoom Event</a></li>
+    <li><a class="dropdown-item" href="Privacy.html">Privacy Policy</a></li>
+    <li><a class="dropdown-item" href="Coming Soon.html">Coming Soon</a></li>
+    <li><a class="dropdown-item" href="404.html">404 Page</a></li>
+    <li><hr class="dropdown-divider"></li>
+    <li><a class="dropdown-item" href="FAQ.html">FAQs</a></li>
+  </ul>
+</li>
+            <!-- <li><a href="Shop.html">SHOP</a></li> -->
+            <li class="nav-item dropdown" style="text-decoration: none; color: #2a9d8f;">
+              <a class="nav-link dropdown-toggle" href="Shop.html" id="navbarDropdown" role="button"
+                data-bs-toggle="dropdown" aria-expanded="false">
+                SHOP
+              </a>
+              <ul class="dropdown-menu" aria-labelledby="navbarDropdown">
+                <li><a class="dropdown-item" href="Shop.html">Shop</a></li>
+                <li><a class="dropdown-item" href="Myaccount.html">My Account</a></li>
+                <li>
+                  <hr class="dropdown-divider">
+                </li>
+                <li><a class="dropdown-item" href="Checkout .html">Checkout</a></li>
+              </ul>
+            </li>
+            <!-- <li><a href="Blog.html">BLOG</a></li> -->
+            <li class="nav-item dropdown">
+              <a class="nav-link dropdown-toggle" href="Blog.html" id="navbarDropdown" role="button"
+                data-bs-toggle="dropdown" aria-expanded="false">
+                BLOG
+              </a>
+              <ul class="dropdown-menu" aria-labelledby="navbarDropdown">
+                <li><a class="dropdown-item" href="#">Blog List</a></li>
+                <li><a class="dropdown-item" href="#">Blog Grid</a></li>
+                <li>
+                  <hr class="dropdown-divider">
+                </li>
+                <li><a class="dropdown-item" href="#">Blog Single</a></li>
+                 
+              </ul>
+             </li>
+            <li class="nav-item dropdown" >
+              <a class="nav-link dropdown-toggle" href="Contact.html" id="navbarDropdown" role="button"
+                data-bs-toggle="dropdown" aria-expanded="false">
+                CONTACT
+              </a></li>
+
+          </ul>
+        </nav>
+      </div>
+      <div class="col-sm-2">
+        <i class="fa-solid fa-right-to-bracket"></i><span style="padding-left: 10px;padding-top: 20px;"> Login |</span>
+        <i class="fa-solid fa-magnifying-glass"></i><span style="padding-left: 10px;padding-top: 20px;">|</span>
+        <i class="fa-solid fa-cart-shopping" style="padding-left: 10px; padding-top: 20px;"></i>
+
+
+
+      </div>
+    </div>
+    <!-- navbar End -->
+    <div class="row m-0 p-0 align-items-center" style="background-color: #edf2f4; min-height: 500px;">
+      <!-- Left Section -->
+      <div class="col-sm-6 px-5">
+        <div class="d-flex align-items-center mb-3">
+          <i class="fa-solid fa-star text-warning me-2" style="font-size: 20px;"></i>
+          <span class="fw-bold">Learn From 20,000+ Quality Courses</span>
+        </div>
+
+        <h1 class="fw-bold" style="color: #023047; font-size: 60px; line-height: 1.2;">
+          BEST TO <br>
+          PLATFORM <br>
+          Empower Skills
+        </h1>
+
+        <button class="btn btn-lg fw-semibold text-white"
+          style="border-radius: 5px; background-color: #2a9d8f; padding: 10px 25px;">
+          Start Learning Now
+        </button>
+
+
+        <p class="mt-4">
+          <span style="color: #2a9d8f;">
+            Start Your Education Journey,
+          </span>
+          <span class="ms-1">For a Better Future</span>
+        </p>
+      </div>
+
+      <!-- Right Section -->
+      <div class="col-sm-6 text-center">
+        <!-- Stats Card -->
+        <div class="container stats-card mb-4">
+          <div class="d-flex justify-content-center">
+            <div class="card shadow-lg border-0 p-4" style="border-radius: 20px; max-width: 250px;">
+              <div class="d-flex align-items-center mb-3">
+                <!-- Profile Images -->
+                <div class="d-flex">
+                  <img src="https://i.pravatar.cc/40?img=1" class="rounded-circle border border-white"
+                    style="width:40px; height:40px; margin-left:-10px; z-index:1;">
+                  <img src="https://i.pravatar.cc/40?img=2" class="rounded-circle border border-white"
+                    style="width:40px; height:40px; margin-left:-10px; z-index:2;">
+                  <img src="https://i.pravatar.cc/40?img=3" class="rounded-circle border border-white"
+                    style="width:40px; height:40px; margin-left:-10px; z-index:3;">
+                  <img src="https://i.pravatar.cc/40?img=4" class="rounded-circle border border-white"
+                    style="width:40px; height:40px; margin-left:-10px; z-index:4;">
+                </div>
+                <!-- Circle Badge -->
+                <div
+                  class="rounded-circle bg-warning text-white fw-bold d-flex justify-content-center align-items-center ms-2"
+                  style="width:50px; height:50px; font-size:14px;">
+                  2K+
+                </div>
+              </div>
+              <!-- Text -->
+              <h4 class="fw-bold text-center">100K+</h4>
+              <p class="text-muted text-center mb-0">Total Enrolled Students</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Hero Image -->
+        <img src="Images/NOCH983.png" class="img-fluid" style="max-height: 400px;" alt="Learning">
+      </div>
+    </div>
+
+    <h1 style="color: #023047; font-size: 60px;text-align: center; margin-top: 70px;">Top Categories</h1>
+    <div>
+
+
+
+      <div class="row g-4 justify-content-center">
+
+        <!-- Mathematics -->
+        <div class="col-md-3 col-sm-6">
+          <div class="category-card purple-bg">
+            <span class="category-icon" style="border-radius: 50%;">⏳</span>
+            <h5 class="mb-0">Mathematics</h5>
+          </div>
+        </div>
+
+        <!-- Idea Generate -->
+        <div class="col-md-3 col-sm-6">
+          <div class="category-card pink-bg">
+            <span class="category-icon" style="border-radius: 50%;">💡</span>
+            <h5 class="mb-0">Idea Generate</h5>
+          </div>
+        </div>
+
+        <!-- Chemistry -->
+        <div class="col-md-3 col-sm-6">
+          <div class="category-card blue-bg">
+            <span class="category-icon" style="border-radius: 50%;">⚗️</span>
+            <h5 class="mb-0">Chemistry</h5>
+          </div>
+        </div>
+
+        <!-- Business Analysis -->
+        <div class="col-md-3 col-sm-6">
+          <div class="category-card orange-bg">
+            <span class="category-icon" style="border-radius: 50%;">📊</span>
+            <h5 class="mb-0">Business Analysis</h5>
+          </div>
+        </div>
+
+        <!-- Development -->
+        <div class="col-md-3 col-sm-6">
+          <div class="category-card purple-bg">
+            <span class="category-icon" style="border-radius: 50%;">💻</span>
+            <h5 class="mb-0">Development</h5>
+          </div>
+        </div>
+
+        <!-- Email Marketing -->
+        <div class="col-md-3 col-sm-6">
+          <div class="category-card pink-bg">
+            <span class="category-icon" style="border-radius: 50%;">📧</span>
+            <h5 class="mb-0">Email Marketing</h5>
+          </div>
+        </div>
+
+        <!-- Arestogoy -->
+        <div class="col-md-3 col-sm-6">
+          <div class="category-card blue-bg">
+            <span class="category-icon" style="border-radius: 50%;">🔭</span>
+            <h5 class="mb-0">Arestogoy</h5>
+          </div>
+        </div>
+
+        <!-- IT/Technology -->
+        <div class="col-md-3 col-sm-6">
+          <div class="category-card orange-bg">
+            <span class="category-icon" style="border-radius: 50%;">⚡</span>
+            <h5 class="mb-0">IT / Technology</h5>
+          </div>
+        </div>
+
+      </div>
+
+
+
+
+
+
+    </div>
+    <div class="row g-4" style="margin-top: 80px;">
+
+      <!-- Card 1 -->
+      <div class="col-sm-6">
+        <div class="card shadow-sm p-4 h-100" style="border-radius: 15px; background-color: #f8f9fa; margin-top: 50px;">
+          <div class="row g-3 align-items-center">
+            <div class="col-8">
+              <p class="text-success fw-semibold mb-1">Learn together with</p>
+              <h3 class="fw-bold text-dark">Expert Teacher</h3>
+              <p class="text-muted">If you’ve been researching exactly what skill you want</p>
+              <button class="btn btn-primary px-4 fw-semibold" style="background-color: #2a9d8f;">View All
+                Courses</button>
+            </div>
+            <div class="col-4 position-relative">
+              <img src="Images/t3.jpg"
+                class="rounded-circle border border-white shadow position-absolute top-0 start-50 translate-middle"
+                alt="Teacher">
+              <img src="Images/t1.jpg" class="img-fluid rounded-3 mt-5 shadow" alt="Teacher Class">
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 2 -->
+      <div class="col-sm-6">
+        <div class="card shadow-sm p-4 h-100" style="border-radius: 15px; background-color: #eaf4ff; margin-top: 50px;">
+          <div class="row g-3 align-items-center">
+            <div class="col-8">
+              <p class="text-info fw-semibold mb-1">Get the skills</p>
+              <h3 class="fw-bold text-dark">For Individuals</h3>
+              <p class="text-muted">If you’ve been researching exactly what skill you want</p>
+              <button class="btn btn-success px-4 fw-semibold" style="background-color: #2a9d8f;">Find Your
+                Course</button>
+            </div>
+            <div class="col-4 position-relative">
+              <img src="Images/t4.jpg"
+                class="rounded-circle border border-white shadow position-absolute top-0 start-50 translate-middle"
+                alt="Student">
+              <img src="Images/t2.jpg" class="img-fluid rounded-3 mt-5 shadow" alt="Student Class">
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+    <h2 class="fw-bold mb-4">Popular Courses</h2>
+    <div class="row g-4" style="margin-top: 80px;">
+
+      <!-- Course Card 1 -->
+      <div class="col-sm-3">
+        <div class="card course-card shadow-sm border-0 h-100">
+          <div class="position-relative">
+            <img src="https://picsum.photos/400/250?1" class="card-img-top" alt="Course Image">
+            <span class="badge position-absolute top-0 start-0 m-3" style="background-color: #2a9d8f; color: #fff;">
+              DESIGN
+            </span>
+
+            <button class="bookmark-btn position-absolute top-0 end-0 m-3">
+              <i class="fa-regular fa-bookmark"></i>
+            </button>
+          </div>
+          <div class="card-body">
+            <!-- Author -->
+            <div class="d-flex align-items-center mb-2">
+              <img src="https://i.pravatar.cc/40?img=1" class="rounded-circle me-2" width="35" height="35" alt="Author">
+              <small class="text-muted">Lucas Vaughn</small>
+            </div>
+            <!-- Title -->
+            <h6 class="fw-bold">Creating Stunning UI Design with Figma</h6>
+            <!-- Info -->
+            <div class="d-flex justify-content-between text-muted small my-2">
+              <span><i class="fa fa-user me-1"></i> 8 Students</span>
+              <span><i class="fa fa-star text-warning me-1"></i> 5.0 (3)</span>
+            </div>
+            <!-- Price + Link -->
+            <div class="d-flex justify-content-between align-items-center">
+              <span class="fw-bold text-danger">Free</span>
+              <a href="#" class="text-decoration-none fw-semibold">Explore Now</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Course Card 2 -->
+      <div class="col-sm-3">
+        <div class="card course-card shadow-sm border-0 h-100">
+          <div class="position-relative">
+            <img src="https://picsum.photos/400/250?2" class="card-img-top" alt="Course Image">
+            <span class="badge position-absolute top-0 start-0 m-3" style="background-color: #2a9d8f; color: #fff;">
+              LANGUAGE
+            </span>
+
+            <button class="bookmark-btn position-absolute top-0 end-0 m-3">
+              <i class="fa-regular fa-bookmark"></i>
+            </button>
+          </div>
+          <div class="card-body">
+            <div class="d-flex align-items-center mb-2">
+              <img src="https://i.pravatar.cc/40?img=2" class="rounded-circle me-2" width="35" height="35" alt="Author">
+              <small class="text-muted">Mark Evans</small>
+            </div>
+            <h6 class="fw-bold">Building Chatbots with OpenAI’s GPT</h6>
+            <div class="d-flex justify-content-between text-muted small my-2">
+              <span><i class="fa fa-user me-1"></i> 2 Students</span>
+              <span><i class="fa fa-star text-warning me-1"></i> 5.0 (2)</span>
+            </div>
+            <div class="d-flex justify-content-between align-items-center">
+              <span><del class="text-muted">$49.99</del> <span class="fw-bold text-danger">$29.00</span></span>
+              <a href="#" class="text-decoration-none fw-semibold">Explore Now</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Course Card 3 -->
+      <div class="col-sm-3">
+        <div class="card course-card shadow-sm border-0 h-100">
+          <div class="position-relative">
+            <img src="https://picsum.photos/400/250?3" class="card-img-top" alt="Course Image">
+            <span class="badge position-absolute top-0 start-0 m-3" style="background-color: #2a9d8f; color: #fff;">
+              COOKING
+            </span>
+
+            <button class="bookmark-btn position-absolute top-0 end-0 m-3">
+              <i class="fa-regular fa-bookmark"></i>
+            </button>
+          </div>
+          <div class="card-body">
+            <div class="d-flex align-items-center mb-2">
+              <img src="https://i.pravatar.cc/40?img=3" class="rounded-circle me-2" width="35" height="35" alt="Author">
+              <small class="text-muted">David Carter</small>
+            </div>
+            <h6 class="fw-bold">Master the Art of Vegan Cooking Recipes</h6>
+            <div class="d-flex justify-content-between text-muted small my-2">
+              <span><i class="fa fa-user me-1"></i> 4 Students</span>
+              <span><i class="fa fa-star text-warning me-1"></i> 5.0 (2)</span>
+            </div>
+            <div class="d-flex justify-content-between align-items-center">
+              <span class="fw-bold text-danger">$90.00</span>
+              <a href="#" class="text-decoration-none fw-semibold">Explore Now</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Course Card 4 -->
+      <div class="col-sm-3">
+        <div class="card course-card shadow-sm border-0 h-100">
+          <div class="position-relative">
+            <img src="https://picsum.photos/400/250?4" class="card-img-top" alt="Course Image">
+            <span class="badge position-absolute top-0 start-0 m-3" style="background-color: #2a9d8f; color: #fff;">
+              COOKING
+            </span>
+
+            <button class="bookmark-btn position-absolute top-0 end-0 m-3">
+              <i class="fa-regular fa-bookmark"></i>
+            </button>
+          </div>
+          <div class="card-body">
+            <div class="d-flex align-items-center mb-2">
+              <img src="https://i.pravatar.cc/40?img=4" class="rounded-circle me-2" width="35" height="35" alt="Author">
+              <small class="text-muted">Mark Evans</small>
+            </div>
+            <h6 class="fw-bold">Conversational Spanish for Beginners</h6>
+            <div class="d-flex justify-content-between text-muted small my-2">
+              <span><i class="fa fa-user me-1"></i> 7 Students</span>
+              <span><i class="fa fa-star text-warning me-1"></i> 5.0 (3)</span>
+            </div>
+            <div class="d-flex justify-content-between align-items-center">
+              <span class="fw-bold text-danger">$30.00</span>
+              <a href="#" class="text-decoration-none fw-semibold">Explore Now</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Course Card 5 -->
+      <div class="col-sm-3">
+        <div class="card course-card shadow-sm border-0 h-100">
+          <div class="position-relative">
+            <img src="https://picsum.photos/400/250?5" class="card-img-top" alt="Course Image">
+            <span class="badge position-absolute top-0 start-0 m-3" style="background-color: #2a9d8f; color: #fff;">
+              DESIGN
+            </span>
+
+            <button class="bookmark-btn position-absolute top-0 end-0 m-3">
+              <i class="fa-regular fa-bookmark"></i>
+            </button>
+          </div>
+          <div class="card-body">
+            <div class="d-flex align-items-center mb-2">
+              <img src="https://i.pravatar.cc/40?img=5" class="rounded-circle me-2" width="35" height="35" alt="Author">
+              <small class="text-muted">David Carter</small>
+            </div>
+            <h6 class="fw-bold">Full Stack Developer Training: Job-Ready</h6>
+            <div class="d-flex justify-content-between text-muted small my-2">
+              <span><i class="fa fa-user me-1"></i> 3 Students</span>
+              <span><i class="fa fa-star text-warning me-1"></i> 5.0 (3)</span>
+            </div>
+            <div class="d-flex justify-content-between align-items-center">
+              <span class="fw-bold text-danger">$29.00</span>
+              <a href="#" class="text-decoration-none fw-semibold">Explore Now</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Course Card 6 -->
+      <div class="col-sm-3">
+        <div class="card course-card shadow-sm border-0 h-100">
+          <div class="position-relative">
+            <img src="https://picsum.photos/400/250?6" class="card-img-top" alt="Course Image">
+            <span class="badge position-absolute top-0 start-0 m-3" style="background-color: #2a9d8f; color: #fff;">
+              DESIGN
+            </span>
+
+            <button class="bookmark-btn position-absolute top-0 end-0 m-3">
+              <i class="fa-regular fa-bookmark"></i>
+            </button>
+          </div>
+          <div class="card-body">
+            <div class="d-flex align-items-center mb-2">
+              <img src="https://i.pravatar.cc/40?img=6" class="rounded-circle me-2" width="35" height="35" alt="Author">
+              <small class="text-muted">Mark Evans</small>
+            </div>
+            <h6 class="fw-bold">Design Thinking Researching for Better UX</h6>
+            <div class="d-flex justify-content-between text-muted small my-2">
+              <span><i class="fa fa-user me-1"></i> 4 Students</span>
+              <span><i class="fa fa-star text-warning me-1"></i> 5.0 (2)</span>
+            </div>
+            <div class="d-flex justify-content-between align-items-center">
+              <span class="fw-bold text-danger">$49.99</span>
+              <a href="#" class="text-decoration-none fw-semibold">Explore Now</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Course Card 7 -->
+      <div class="col-sm-3">
+        <div class="card course-card shadow-sm border-0 h-100">
+          <div class="position-relative">
+            <img src="https://picsum.photos/400/250?7" class="card-img-top" alt="Course Image">
+            <span class="badge position-absolute top-0 start-0 m-3" style="background-color: #2a9d8f; color: #fff;">
+              MARKETING
+            </span>
+
+            <button class="bookmark-btn position-absolute top-0 end-0 m-3">
+              <i class="fa-regular fa-bookmark"></i>
+            </button>
+          </div>
+          <div class="card-body">
+            <div class="d-flex align-items-center mb-2">
+              <img src="https://i.pravatar.cc/40?img=7" class="rounded-circle me-2" width="35" height="35" alt="Author">
+              <small class="text-muted">David Carter</small>
+            </div>
+            <h6 class="fw-bold">JavaScript Essentials, Beginner to Expert</h6>
+            <div class="d-flex justify-content-between text-muted small my-2">
+              <span><i class="fa fa-user me-1"></i> 4 Students</span>
+              <span><i class="fa fa-star text-warning me-1"></i> 5.0 (3)</span>
+            </div>
+            <div class="d-flex justify-content-between align-items-center">
+              <span class="fw-bold text-danger">Free</span>
+              <a href="#" class="text-decoration-none fw-semibold">Explore Now</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Course Card 8 -->
+      <div class="col-sm-3">
+        <div class="card course-card shadow-sm border-0 h-100">
+          <div class="position-relative">
+            <img src="https://picsum.photos/400/250?8" class="card-img-top" alt="Course Image">
+            <span class="badge position-absolute top-0 start-0 m-3" style="background-color: #2a9d8f; color: #fff;">
+              FITNESS
+            </span>
+
+            <button class="bookmark-btn position-absolute top-0 end-0 m-3">
+              <i class="fa-regular fa-bookmark"></i>
+            </button>
+          </div>
+          <div class="card-body">
+            <div class="d-flex align-items-center mb-2">
+              <img src="https://i.pravatar.cc/40?img=8" class="rounded-circle me-2" width="35" height="35" alt="Author">
+              <small class="text-muted">David Carter</small>
+            </div>
+            <h6 class="fw-bold">Gourmet Cooking, Simple Recipes for Home</h6>
+            <div class="d-flex justify-content-between text-muted small my-2">
+              <span><i class="fa fa-user me-1"></i> 4 Students</span>
+              <span><i class="fa fa-star text-warning me-1"></i> 5.0 (2)</span>
+            </div>
+            <div class="d-flex justify-content-between align-items-center">
+              <span class="fw-bold text-danger">Free</span>
+              <a href="#" class="text-decoration-none fw-semibold">Explore Now</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="row mt-4" style="background-color: #2a9d8f; height: 400px; padding-top: 200px; margin-top: 100px;">
+      <div class="col-sm-3" style="color: white;text-align: center;">
+        <h1>24k+</h1>
+        <p>Total Students Enrolled</p>
+      </div>
+      <div class="col-sm-3" style="color: white;text-align: center;">
+        <h1>3M+</h1>
+        <p>Total Video Lessons</p>
+      </div>
+      <div class="col-sm-3" style="color: white;text-align: center;">
+        <h1>2.5k+</h1>
+        <p>Daily live Classes</p>
+      </div>
+      <div class="col-sm-3" style="color: white;text-align: center;">
+        <h1>75+</h1>
+        <p>Total Exam Categories</p>
+      </div>
+    </div>
+
+
+
+
+
+
+    <div class="row align-items-center" style="margin-top: 150px;">
+
+      <!-- Left Content -->
+      <div class="col-md-6 mb-4 mb-md-0">
+        <h2 class="fw-bold display-6" style="color:#023047;">
+          The trusted market leader in talent transformation through education
+        </h2>
+        <button class="btn btn-lg text-white mt-4"
+          style="background-color:#2a9d8f; border-radius:5px; padding:12px 30px;">
+          Start Learning Now
+        </button>
+      </div>
+
+      <!-- Right Content (Logos) -->
+      <div class="col-sm-6">
+        <div class="row row-cols-2 g-4 text-center">
+
+          <div class="col">
+            <div class="p-4 border rounded-3 shadow-sm h-100 d-flex flex-column justify-content-center">
+              <img src="Images/g.jpg" alt="Gardenbook" class="img-fluid mb-2">
+              <h6 class="mb-0">Gardenbook</h6>
+            </div>
+          </div>
+
+          <div class="col">
+            <div class="p-4 border rounded-3 shadow-sm h-100 d-flex flex-column justify-content-center">
+              <img src="Images/p.jpg" alt="Penbook" class="img-fluid mb-2">
+              <h6 class="mb-0">Penbook</h6>
+            </div>
+          </div>
+
+          <div class="col">
+            <div class="p-4 border rounded-3 shadow-sm h-100 d-flex flex-column justify-content-center">
+              <img src="Images/c.jpg" alt="Chatbook" class="img-fluid mb-2">
+              <h6 class="mb-0">Chat Book</h6>
+            </div>
+          </div>
+
+          <div class="col">
+            <div class="p-4 border rounded-3 shadow-sm h-100 d-flex flex-column justify-content-center">
+              <img src="Images/E.jpg" alt="Edubook" class="img-fluid mb-2">
+              <h6 class="mb-0">EDUBOOK</h6>
+            </div>
+          </div>
+
+          <div class="col">
+            <div class="p-4 border rounded-3 shadow-sm h-100 d-flex flex-column justify-content-center">
+              <img src="Images/A.jpg" alt="Academy" class="img-fluid mb-2">
+              <h6 class="mb-0">Academy</h6>
+            </div>
+          </div>
+
+          <div class="col">
+            <div class="p-4 border rounded-3 shadow-sm h-100 d-flex flex-column justify-content-center">
+              <img src="Images/m.jpg" alt="Magicbook" class="img-fluid mb-2">
+              <h6 class="mb-0">Magicbook</h6>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+    <div class="row d-flex align-items-center" style="margin-top: 80px;">
+      <!-- Left Side: Success Story Card -->
+      <div class="col-sm-6 d-flex justify-content-center">
+        <div style="height: 300px; width: 300px;  
+                box-shadow: 5px 5px 15px rgba(0,0,0,0.3); 
+                border-radius: 10px; padding: 15px; background:#fff;">
+          <h2 style="text-align: center; margin-bottom: 15px;">Success Story</h2>
+          <p style="text-align: justify; font-size: 14px;">
+            Priya overcame many challenges and completed her studies with unwavering hard work and dedication.
+            Despite limited resources, she successfully finished her course and achieved a remarkable position in her
+            career.
+            Today, she actively helps others in her community. Her determination and self-confidence continue to inspire
+            many.
+          </p>
+          <p style="text-align: right; font-weight: bold; color: green; margin: 0;">Er. Priya Singh</p>
+        </div>
+      </div>
+
+      <!-- Right Side: Image -->
+      <div class="col-sm-6 d-flex justify-content-center">
+        <img src="Images/6.jpg" alt="Success Story"
+          style="height: 300px; width: 300px; border-radius: 50%; object-fit: cover;">
+      </div>
+    </div>
+    <div class="row align-items-center text-center py-4" style="margin-top: 80px;">
+      <!-- Left Image -->
+      <div class="col-sm-3 d-flex justify-content-center">
+        <img src="Images/A1.jpg" alt="Left"
+          style="background-color: #fb8500; transform: rotate(-30deg); width: 300px; height: 350px; object-fit: cover; border-radius: 10px;">
+      </div>
+
+
+      <div class="col-sm-6">
+        <h1 style="color: #023047; margin: 0;">A subscription that's</h1><br>
+        <h1 style="color: #023047; margin: 0;">more than just</h1><br>
+        <h1 style="color: #023047; margin-bottom: 20px;">classes</h1>
+        <button
+          style="background-color: #2a9d8f; color: #fff; border: none; padding: 10px 20px; border-radius: 6px; font-size: 16px; cursor: pointer;">
+          Get Subscription
+        </button>
+      </div>
+
+      <!-- Right Image -->
+      <div class="col-sm-3 d-flex justify-content-center">
+        <img src="Images/A2.jpg" alt="Right"
+          style="background-color: #a2d2ff; transform: rotate(-30deg); width: 300px; height: 350px; object-fit: cover; border-radius: 10px;">
+      </div>
+    </div>
+    <!-- Footer Start -->
+    <div class="row"
+      style="margin-top: 80px; background-color: #023047; text-align: left; height: 300px; padding-top: 20px;">
+      <div class="col-sm-3">
+        <h2 style="color: white;"> Upstudy</h2>
+        <p style="color: white;">Discover top LMS features tailored for eLearning online training efficiency.</p> <br>
+        <hr style="color: white;">
+        <h4 style="color: white;">Call us free</h4>
+        <p style="color: white;">+9196962 47645</p>
+      </div>
+      <div class="col-sm-3">
+        <h3 style="color: white;">Company Details</h3>
+        <p style="color: white; line-height: 2;"><a href="" style="text-decoration: none; color: white;">About Us </a>
+          <br><a href="" style="text-decoration: none; color: white;">Latest News</a> <br><a href=""
+            style="text-decoration: none; color: white;">Term Conditions</a> <br><a href=""
+            style="text-decoration: none; color: white;">Our Courses </a> <br><a href=""
+            style="text-decoration: none; color: white;">Our Team</a></p><br>
+      </div>
+      <div class="col-sm-3">
+        <h3 style="color: white;">Informations</h3>
+        <p style="color: white; line-height: 2;"><a href="" style="text-decoration: none; color: white;">Tutorials</a>
+          <br><a href="" style="text-decoration: none; color: white;">Documentation</a>
+          <br> <a href="" style="text-decoration: none; color: white;">Privacy Policy </a> <br><a href=""
+            style="text-decoration: none; color: white;">FAQs </a> <br><a href=""
+            style="text-decoration: none; color: white;">Support</a>
+        </p><br>
+      </div>
+      <div class="col-sm-3">
+        <h3 style="color: white;">Download App</h3>
+        <img src="Images/Apple.jpg" alt="" style="height: 50px; width: 100px;"><br><br>
+        <img src="Images/play.jpg" alt="" style="height: 50px; width: 100px;">
+      </div>
+    </div>
+
+      <div class="row"
+  style="background-color: #023047; color: #ccc; padding: 15px 0; font-size: 14px; text-align: center;">
+
+  <!-- Left Side -->
+  <div class="col-sm-4 text-sm-start text-center">
+    © 2025 Upstudy. All Rights Designed By: Priya Thakur
+  </div>
+
+  <!-- Center Empty Column -->
+  <div class="col-sm-6"></div>
+
+  <!-- Right Side (Social Icons) -->
+  <div class="col-sm-2 text-sm-end text-center">
+    <i class="fa-brands fa-facebook mx-2"></i>
+    <i class="fa-brands fa-x-twitter mx-2"></i>
+    <i class="fa-brands fa-linkedin mx-2"></i>
+  </div>
+</div>
+    <!-- Footer End -->
+  </div>
+</body>
+
+</html>

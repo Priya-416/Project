@@ -1,0 +1,173 @@
+/*== Double Headings / Custom Title Addon ==*/
+
+.elementor-widget-custom-title-addons .tpc-double_heading {
+    position: relative;
+}
+.elementor-widget-custom-title-addons .tpc-double_heading .dbl__title-wrapper {
+    position: relative;
+    z-index: 1;
+    line-height: 0;
+    margin-bottom: 0;
+}
+.elementor-widget-custom-title-addons .tpc-double_heading .dbl__title {
+    font-size: 48px;
+    line-height: 60px;
+    font-weight: inherit;
+    color: var(--upstudy-heading-color);
+}
+.tpc-double_heading.Cabin.Sketch.italic .dbl__title {
+    display: grid;
+    width: 109%;
+}
+.elementor-widget-custom-title-addons .tpc-double_heading.gradient-color-enabled .dbl__title {
+    background: -webkit-linear-gradient(var(--upstudy-heading-color), #fff);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+.elementor-widget-custom-title-addons .tpc-double_heading .dbl__title.dbl-title_2.primary-color-enabled {
+    color: var(--upstudy-primary-color);
+}
+.elementor-widget-custom-title-addons .tpc-double_heading.gradient-color-enabled .dbl__title.dbl-title_2.primary-color-enabled {
+    background: -webkit-linear-gradient(var(--upstudy-primary-color), #fff);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+.elementor-widget-custom-title-addons .tpc-double_heading .dbl__subtitle.style-chat {
+    display: inline-block;
+    background-color: var(--upstudy-primary-color);
+    padding: 30px 40px 40px 40px;
+    position: relative;
+}
+.elementor-widget-custom-title-addons .tpc-double_heading .dbl__subtitle.style-chat::after {
+    content: '';
+    position: absolute;
+    right: 0;
+    top: 50px;
+    border-style: solid;
+    border-width: 25px 50px 50px 0px;
+    border-color: transparent var(--upstudy-primary-color) transparent transparent;
+    z-index: 0;
+}
+.elementor-widget-custom-title-addons .tpc-double_heading .dbl__subtitle p {
+    position: relative;
+    font-size: 16px;
+    line-height: 30px;
+    margin-bottom: 15px;
+    color: var(--upstudy-primary-color);
+}
+.elementor-widget-custom-title-addons .tpc-double_heading.underline-enabled .dbl__subtitle p {
+    color: var(--upstudy-color-body);
+}
+.elementor-widget-custom-title-addons .tpc-double_heading.underline-enabled .dbl__subtitle p::after {
+    position: absolute;
+    content: '';
+    width: 100%;
+    height: 2px;
+    left: 0;
+    bottom: 5px;
+    background-color: var(--upstudy-primary-color);
+}
+.elementor-widget-custom-title-addons .tpc-double_heading .dbl__subtitle img {
+    margin-right: 5px;
+}
+.elementor-widget-custom-title-addons .tpc-double_heading .dbl__subtitle p, .elementor-widget-custom-title-addons .tpc-double_heading .dbl__subtitle p:before {
+    display: inline-block;
+    vertical-align: middle;
+}
+.elementor-widget-custom-title-addons .shape-bg>.shape__bg {
+    position: absolute;
+    content: '';
+    width: 165px;
+    height: 3px;
+    border-radius: 50px;
+    z-index: -1;
+    top: 45px;
+    left: 0;
+    background: var(--upstudy-primary-color);
+}
+.elementor-widget-custom-title-addons .thumb-shape-bg>.thumb-shape__bg {
+    position: absolute;
+    width: 100%;
+    border-radius: 50px;
+    z-index: -1;
+    top: 40px;
+    left: 0;
+}
+.elementor-widget-custom-title-addons .shape-bg>.shape__svg {
+    position: absolute;
+    content: '';
+    z-index: -1;
+    top: 30px;
+    left: 0;
+}
+.elementor-widget-custom-title-addons .shape-bg>.shape__svg>svg {
+    max-width: 100%;
+}
+.elementor-widget-custom-title-addons .shape-bg>.shape__svg>svg>path {
+    stroke: var(--upstudy-primary-color);
+}
+.elementor-widget-custom-title-addons .shape-bg.animation_active .shape__bg {
+    -webkit-animation: section-animation 4s infinite;
+    animation: section-animation 4s infinite;
+}
+.elementor-widget-custom-title-addons .thumb-shape-bg.animation_active .thumb-shape__bg {
+    -webkit-animation: section-animation 4s infinite;
+    animation: section-animation 4s infinite;
+}
+@keyframes section-animation {
+    0% {
+        width: 0;
+    }
+    15% {
+        width: 100%;
+    }
+    85% {
+        opacity: 1;
+    }
+    90% {
+        width: 100%;
+        opacity: 0;
+    }
+    to {
+        width: 0;
+        opacity: 0;
+    }
+}
+.dbl__subtitle .subtitle-pill {
+    background: var(--upstudy-primary-color);
+    padding: 5px 20px;
+    border-radius: 50px;
+}
+/* Title Splitting Animation */
+
+.elementor-widget-custom-title-addons .upstudy-spliting-title {
+    opacity: 0;
+}
+.elementor-widget-custom-title-addons .upstudy-spliting-title.animate {
+    opacity: 1;
+}
+.elementor-widget-custom-title-addons .char {
+    display: inline-block;
+    opacity: 0;
+    transition: transform 0.3s ease, opacity 0.3s ease;
+}
+.elementor-widget-custom-title-addons.title-anim-style-1 .char {
+    transform: translateY(10px);
+}
+.elementor-widget-custom-title-addons.title-anim-style-2 .char {
+    transform: translateX(20px);
+}
+/* Activate animation only when in view */
+
+.elementor-widget-custom-title-addons .animate .char {
+    opacity: 1;
+}
+.elementor-widget-custom-title-addons.title-anim-style-1 .animate .char {
+    transform: translateY(0);
+}
+.elementor-widget-custom-title-addons.title-anim-style-2 .animate .char {
+    transform: translateX(0);
+}
+.elementor-widget-custom-title-addons .char {
+    transition-delay: calc(0.03s * var(--char-index));
+}

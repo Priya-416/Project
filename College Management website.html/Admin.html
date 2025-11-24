@@ -1,0 +1,817 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>EduManage — Admin Panel</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    :root { --sidebar-width: 250px; }
+    body { background:#f4f6fb; }
+    .sidebar { width:var(--sidebar-width); position:fixed; top:0; left:0; bottom:0; background:#0d6efd; color:#fff; padding-top:56px; overflow:auto; }
+    .sidebar a { color:#fff; text-decoration:none; display:block; padding:10px 18px; }
+    .sidebar a:hover, .sidebar .active { background:rgba(255,255,255,0.08); }
+    .topbar { height:56px; position:fixed; left:var(--sidebar-width); right:0; top:0; z-index:1020; background:#fff; border-bottom:1px solid #e6e9ef; display:flex; align-items:center; padding:0 20px; }
+    .main { margin-left:var(--sidebar-width); margin-top:56px; padding:20px; }
+    .card { border-radius:10px; box-shadow:0 2px 12px rgba(2,6,23,0.06); }
+    .table-wrap { max-height:420px; overflow:auto; }
+    footer { text-align:center; padding:12px; color:#6c757d; margin-top:20px; }
+    @media (max-width: 991px) {
+      .sidebar { position:relative; width:100%; height:auto; padding-top:0; }
+      .topbar { left:0; }
+      .main { margin-left:0; margin-top:112px; }
+    }
+  </style>
+</head>
+<body>
+ <!-- Navbar -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary shadow-sm">
+  <div class="container">
+    <a class="navbar-brand fw-bold" href="index.html">Greenfield College</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item"><a class="nav-link" href="Index.html">Home</a></li>
+        <li class="nav-item"><a class="nav-link active" href="About.html">About</a></li>
+        <li class="nav-item"><a class="nav-link" href="Contact.html">Contact</a></li>
+        <li class="nav-item"><a class="nav-link" href="Login.html">Login</a></li>
+        <li class="nav-item"><a class="nav-link" href="Registration.html">Register</a></li>
+        <li class="nav-item"><a class="nav-link" href="Student.html">Student</a></li>
+        <li class="nav-item"><a class="nav-link" href="Teachers.html">Teachers</a></li>
+        <li class="nav-item"><a class="nav-link" href="Fees.html">Fees</a></li>
+        <li class="nav-item"><a class="nav-link" href="Exam.html">Exam</a></li>
+        <li class="nav-item"><a class="nav-link" href="Dashboard.html">Dashboard</a></li>
+        <li class="nav-item"><a class="nav-link" href="Admin.html">Admin</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+
+  <!-- Sidebar -->
+  <nav class="sidebar">
+    <div class="px-3">
+      <h4 class="mb-3">Greenfield College</h4>
+      <a href="#" class="nav-link active" data-target="dashboard">Dashboard</a>
+      <a href="#" class="nav-link" data-target="students">Students</a>
+      <a href="#" class="nav-link" data-target="teachers">Teachers</a>
+      <a href="#" class="nav-link" data-target="fees">Fees</a>
+      <a href="#" class="nav-link" data-target="exams">Exams</a>
+      <a href="#" class="nav-link" data-target="settings">Settings</a>
+      <hr style="border-color: rgba(255,255,255,0.08);">
+      <small>Signed in as <strong>Admin</strong></small>
+    </div>
+  </nav>
+
+  <!-- Topbar -->
+  <header class="topbar">
+    <div class="d-flex align-items-center w-100 justify-content-between">
+      <div>
+        <button id="toggleSidebar" class="btn btn-sm btn-outline-secondary d-none d-lg-inline">Toggle</button>
+      </div>
+      <div class="d-flex align-items-center gap-3">
+        <div class="form-inline d-none d-md-block">
+          <input id="globalSearch" placeholder="Search everything..." class="form-control form-control-sm" style="min-width:260px;">
+        </div>
+        <div>
+          <button class="btn btn-sm btn-outline-primary" id="exportAllBtn">Export All CSV</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main -->
+  <main class="main container-fluid">
+
+    <!-- Dashboard -->
+    <section id="dashboard" class="page">
+      <div class="row g-3 mb-3">
+        <div class="col-md-3">
+          <div class="card p-3">
+            <small>Total Students</small>
+            <h4 id="statStudents">0</h4>
+          </div>
+        </div>
+        <div class="col-md-3">
+          <div class="card p-3">
+            <small>Total Teachers</small>
+            <h4 id="statTeachers">0</h4>
+          </div>
+        </div>
+        <div class="col-md-3">
+          <div class="card p-3">
+            <small>Fees Collected (₹)</small>
+            <h4 id="statFees">₹0</h4>
+          </div>
+        </div>
+        <div class="col-md-3">
+          <div class="card p-3">
+            <small>Upcoming Exams</small>
+            <h4 id="statExams">0</h4>
+          </div>
+        </div>
+      </div>
+
+      <div class="row g-3">
+        <div class="col-lg-6">
+          <div class="card p-3">
+            <h6>Students vs Teachers</h6>
+            <canvas id="chartPeople" height="160"></canvas>
+          </div>
+        </div>
+        <div class="col-lg-6">
+          <div class="card p-3">
+            <h6>Fees Status (Paid / Pending)</h6>
+            <canvas id="chartFees" height="160"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <div class="row g-3 mt-2">
+        <div class="col-12">
+          <div class="card p-3">
+            <h6>Exam Status</h6>
+            <canvas id="chartExams" height="80"></canvas>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Students -->
+    <section id="students" class="page d-none">
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <h4>Students</h4>
+        <div>
+          <input id="searchStudents" placeholder="Search students..." class="form-control form-control-sm d-inline-block" style="width:240px;">
+          <button class="btn btn-sm btn-primary ms-2" data-bs-toggle="modal" data-bs-target="#studentModal">Add Student</button>
+          <button class="btn btn-sm btn-outline-secondary ms-2" id="exportStudentsBtn">Export CSV</button>
+        </div>
+      </div>
+
+      <div class="card p-3">
+        <div class="table-wrap">
+          <table class="table table-hover mb-0">
+            <thead class="table-light">
+              <tr><th>#</th><th>Name</th><th>Roll</th><th>Class</th><th>Contact</th><th>Fees Due</th><th>Actions</th></tr>
+            </thead>
+            <tbody id="studentsTable"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Teachers -->
+    <section id="teachers" class="page d-none">
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <h4>Teachers</h4>
+        <div>
+          <input id="searchTeachers" placeholder="Search teachers..." class="form-control form-control-sm d-inline-block" style="width:240px;">
+          <button class="btn btn-sm btn-primary ms-2" data-bs-toggle="modal" data-bs-target="#teacherModal">Add Teacher</button>
+          <button class="btn btn-sm btn-outline-secondary ms-2" id="exportTeachersBtn">Export CSV</button>
+        </div>
+      </div>
+
+      <div class="card p-3">
+        <div class="table-wrap">
+          <table class="table table-hover mb-0">
+            <thead class="table-light">
+              <tr><th>#</th><th>Name</th><th>Subject</th><th>Contact</th><th>Actions</th></tr>
+            </thead>
+            <tbody id="teachersTable"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Fees -->
+    <section id="fees" class="page d-none">
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <h4>Fees</h4>
+        <div>
+          <input id="searchFees" placeholder="Search fees..." class="form-control form-control-sm d-inline-block" style="width:240px;">
+          <button class="btn btn-sm btn-primary ms-2" data-bs-toggle="modal" data-bs-target="#feeModal">Add Fee</button>
+          <button class="btn btn-sm btn-outline-secondary ms-2" id="exportFeesBtn">Export CSV</button>
+        </div>
+      </div>
+
+      <div class="card p-3">
+        <div class="table-wrap">
+          <table class="table table-hover mb-0">
+            <thead class="table-light">
+              <tr><th>#</th><th>Student</th><th>Class</th><th>Roll</th><th>Amount (₹)</th><th>Status</th><th>Actions</th></tr>
+            </thead>
+            <tbody id="feesTable"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Exams -->
+    <section id="exams" class="page d-none">
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <h4>Exams</h4>
+        <div>
+          <input id="searchExams" placeholder="Search exams..." class="form-control form-control-sm d-inline-block" style="width:240px;">
+          <button class="btn btn-sm btn-primary ms-2" data-bs-toggle="modal" data-bs-target="#examModal">Add Exam</button>
+          <button class="btn btn-sm btn-outline-secondary ms-2" id="exportExamsBtn">Export CSV</button>
+        </div>
+      </div>
+
+      <div class="card p-3">
+        <div class="table-wrap">
+          <table class="table table-hover mb-0">
+            <thead class="table-light">
+              <tr><th>#</th><th>Name</th><th>Subject</th><th>Class</th><th>Date</th><th>Status</th><th>Actions</th></tr>
+            </thead>
+            <tbody id="examsTable"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Settings -->
+    <section id="settings" class="page d-none">
+      <div class="card p-3">
+        <h5>Settings</h5>
+        <p>Demo controls and data reset.</p>
+        <div class="d-flex gap-2">
+          <button class="btn btn-danger" id="resetDemoBtn">Reset Demo Data</button>
+          <button class="btn btn-outline-secondary" id="clearAllBtn">Clear all localStorage</button>
+        </div>
+      </div>
+    </section>
+
+ <!-- Footer -->
+<footer class="site-footer mt-5 text-white" style="background: linear-gradient(135deg,#0d6efd,#0a58ca);">
+  <div class="container py-5">
+    <div class="row gy-4">
+      <!-- College Brand -->
+      <div class="col-md-4">
+        <h4 class="fw-bold">Greenfield College</h4>
+        <p class="small text-light">Smart solutions for schools & colleges. Simplify administration and enhance learning experience.</p>
+        <div class="mt-2">
+          <a href="#" class="btn btn-outline-light btn-sm me-1"><i class="bi bi-facebook"></i></a>
+          <a href="#" class="btn btn-outline-light btn-sm me-1"><i class="bi bi-twitter"></i></a>
+          <a href="#" class="btn btn-outline-light btn-sm"><i class="bi bi-linkedin"></i></a>
+        </div>
+      </div>
+
+      <!-- Quick Links -->
+      <div class="col-md-2">
+        <h5>Quick Links</h5>
+        <ul class="list-unstyled small">
+          <li><a href="Index.html" class="text-light">Home</a></li>
+          <li><a href="About.html" class="text-light">About</a></li>
+          <li><a href="Contact.html" class="text-light">Contact</a></li>
+          <li><a href="Dashboard.html" class="text-light">Dashboard</a></li>
+        </ul>
+      </div>
+
+      <!-- Contact Info -->
+      <div class="col-md-3">
+        <h5>Contact Us</h5>
+        <p class="small mb-1"><i class="bi bi-geo-alt-fill"></i> 123, Main Street, City, Country</p>
+        <p class="small mb-1"><i class="bi bi-telephone-fill"></i> <a href="tel:+919876543210" class="text-light">+91 98765 43210</a></p>
+        <p class="small"><i class="bi bi-envelope-fill"></i> <a href="mailto:support@greenfieldcollege.com" class="text-light">support@greenfieldcollege.com</a></p>
+      </div>
+
+      <!-- Newsletter -->
+      <div class="col-md-3">
+        <h5>Newsletter</h5>
+        <p class="small text-light">Subscribe to get latest updates about courses & events.</p>
+        <form class="d-flex gap-2" onsubmit="subscribeNewsletter(event)">
+          <input type="email" class="form-control form-control-sm" placeholder="Your email" required>
+          <button class="btn btn-sm btn-light" type="submit">Subscribe</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Footer Bottom -->
+    <div class="footer-bottom mt-4 pt-3 border-top border-light d-flex flex-column flex-md-row justify-content-between small text-light">
+      <div>© <span id="currentYear"></span> Greenfield College. All Rights Reserved.</div>
+      <div>
+        <a href="#" class="text-light me-2">Privacy</a>|
+        <a href="#" class="text-light mx-2">Terms</a>|
+        <a href="#" class="text-light ms-2">Sitemap</a>
+      </div>
+    </div>
+  </div>
+
+  <button id="backToTop" class="btn btn-primary position-fixed rounded-circle shadow" style="bottom:20px;right:20px;display:none;width:45px;height:45px;font-weight:bold;">↑</button>
+</footer>
+
+  </main>
+
+  <!-- Modals -->
+
+  <!-- Student Modal -->
+  <div class="modal fade" id="studentModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+      <form class="modal-content" id="studentForm">
+        <div class="modal-header">
+          <h5 class="modal-title">Student</h5>
+          <button class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <input type="hidden" id="studentId">
+          <div class="mb-2"><input id="studentName" class="form-control" placeholder="Full name" required></div>
+          <div class="mb-2"><input id="studentRoll" class="form-control" placeholder="Roll number" required></div>
+          <div class="mb-2"><input id="studentClass" class="form-control" placeholder="Class" required></div>
+          <div class="mb-2"><input id="studentContact" class="form-control" placeholder="Contact"></div>
+          <div class="mb-2"><input id="studentFees" type="number" class="form-control" placeholder="Fees due (₹)"></div>
+        </div>
+        <div class="modal-footer">
+          <button class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+          <button class="btn btn-primary" type="submit">Save</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Teacher Modal -->
+  <div class="modal fade" id="teacherModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+      <form class="modal-content" id="teacherForm">
+        <div class="modal-header">
+          <h5 class="modal-title">Teacher</h5>
+          <button class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <input type="hidden" id="teacherId">
+          <div class="mb-2"><input id="teacherName" class="form-control" placeholder="Full name" required></div>
+          <div class="mb-2"><input id="teacherSubject" class="form-control" placeholder="Subject"></div>
+          <div class="mb-2"><input id="teacherContact" class="form-control" placeholder="Contact"></div>
+        </div>
+        <div class="modal-footer">
+          <button class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+          <button class="btn btn-primary" type="submit">Save</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Fee Modal -->
+  <div class="modal fade" id="feeModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+      <form class="modal-content" id="feeForm">
+        <div class="modal-header">
+          <h5 class="modal-title">Fee Record</h5>
+          <button class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <input type="hidden" id="feeId">
+          <div class="mb-2"><input id="feeStudent" class="form-control" placeholder="Student name" required></div>
+          <div class="mb-2"><input id="feeClass" class="form-control" placeholder="Class"></div>
+          <div class="mb-2"><input id="feeRoll" class="form-control" placeholder="Roll"></div>
+          <div class="mb-2"><input id="feeAmount" type="number" class="form-control" placeholder="Amount (₹)" required></div>
+          <div class="mb-2">
+            <select id="feeStatus" class="form-select">
+              <option value="Paid">Paid</option><option value="Pending">Pending</option>
+            </select>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+          <button class="btn btn-primary" type="submit">Save</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Exam Modal -->
+  <div class="modal fade" id="examModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+      <form class="modal-content" id="examFormModal">
+        <div class="modal-header">
+          <h5 class="modal-title">Exam</h5>
+          <button class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <input type="hidden" id="examId">
+          <div class="mb-2"><input id="examNameInput" class="form-control" placeholder="Exam name" required></div>
+          <div class="mb-2"><input id="examSubjectInput" class="form-control" placeholder="Subject"></div>
+          <div class="mb-2"><input id="examClassInput" class="form-control" placeholder="Class"></div>
+          <div class="mb-2"><input id="examDateInput" type="date" class="form-control"></div>
+          <div class="mb-2">
+            <select id="examStatusInput" class="form-select">
+              <option value="Upcoming">Upcoming</option><option value="Completed">Completed</option>
+            </select>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+          <button class="btn btn-primary" type="submit">Save</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    // --- Simple client-side DB ---
+    const DB = {
+      studentsKey: 'students',
+      teachersKey: 'teachers',
+      feesKey: 'fees',
+      examsKey: 'exams',
+      get(k){ const s = localStorage.getItem(k); return s ? JSON.parse(s) : []; },
+      set(k,v){ localStorage.setItem(k, JSON.stringify(v)); }
+    };
+
+    // --- Demo initialization ---
+    function initDemoData(){
+      if(!localStorage.getItem('edu_demo')) {
+        const demoStudents = [
+          {id:1,name:'Aman Kumar',roll:'10A001',class:'10A',contact:'9000000001',feesDue:2000},
+          {id:2,name:'Sana Verma',roll:'12S002',class:'12S',contact:'9000000002',feesDue:0},
+          {id:3,name:'Rohit Singh',roll:'11C003',class:'11C',contact:'9000000003',feesDue:500}
+        ];
+        const demoTeachers = [
+          {id:1,name:'Mr. Sharma',subject:'Maths',contact:'9876543210'},
+          {id:2,name:'Ms. Iyer',subject:'Physics',contact:'9123456780'}
+        ];
+        const demoFees = [
+          {id:1,student:'Aman Kumar',class:'10A',roll:'10A001',amount:2000,status:'Pending'},
+          {id:2,student:'Sana Verma',class:'12S',roll:'12S002',amount:1500,status:'Paid'}
+        ];
+        const demoExams = [
+          {id:1,examName:'Half Yearly',subject:'Maths',class:'10A',date:'2025-09-20',status:'Upcoming'},
+          {id:2,examName:'Board Mock',subject:'Physics',class:'12S',date:'2025-08-01',status:'Completed'}
+        ];
+        DB.set(DB.studentsKey,demoStudents);
+        DB.set(DB.teachersKey,demoTeachers);
+        DB.set(DB.feesKey,demoFees);
+        DB.set(DB.examsKey,demoExams);
+        localStorage.setItem('edu_demo','1');
+      }
+    }
+
+    // --- Rendering & helpers ---
+    function $(id){ return document.getElementById(id); }
+    function qs(sel, root=document){ return root.querySelector(sel); }
+    function qsa(sel, root=document){ return Array.from(root.querySelectorAll(sel)); }
+
+    // Pages nav
+    qsa('.sidebar .nav-link').forEach(a=>{
+      a.addEventListener('click', (e)=>{
+        e.preventDefault();
+        qsa('.sidebar .nav-link').forEach(x=>x.classList.remove('active'));
+        a.classList.add('active');
+        const target = a.dataset.target;
+        showPage(target);
+      });
+    });
+
+    function showPage(name){
+      qsa('.page').forEach(p=> p.classList.add('d-none'));
+      const el = document.getElementById(name);
+      if(el) el.classList.remove('d-none');
+      // update charts when going to dashboard
+      if(name === 'dashboard') updateDashboard();
+    }
+
+    // Toggle sidebar (small helper)
+    $('#toggleSidebar')?.addEventListener('click', ()=>{
+      document.querySelector('.sidebar').classList.toggle('d-none');
+    });
+
+    // CSV export helper
+    function toCSV(rows){
+      return rows.map(r => r.map(c => `"${String(c).replace(/"/g,'""')}"`).join(',')).join('\n');
+    }
+    function downloadCSV(filename, text){
+      const blob = new Blob([text], {type:'text/csv'});
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = filename; document.body.appendChild(a); a.click(); a.remove();
+      URL.revokeObjectURL(url);
+    }
+
+    // --- Students ---
+    function renderStudents(filter=''){
+      const students = DB.get(DB.studentsKey);
+      const tbody = $('studentsTable');
+      tbody.innerHTML = '';
+      const f = filter.trim().toLowerCase();
+      students.forEach((s,i)=>{
+        if(f && !(s.name+s.roll+s.class+(s.contact||'')).toLowerCase().includes(f)) return;
+        const tr = document.createElement('tr');
+        tr.innerHTML = `<td>${i+1}</td>
+          <td>${s.name}</td>
+          <td>${s.roll}</td>
+          <td>${s.class}</td>
+          <td>${s.contact||''}</td>
+          <td>₹${Number(s.feesDue||0)}</td>
+          <td>
+            <button class="btn btn-sm btn-outline-primary me-1" onclick="openEditStudent(${s.id})">Edit</button>
+            <button class="btn btn-sm btn-outline-danger" onclick="deleteStudent(${s.id})">Delete</button>
+          </td>`;
+        tbody.appendChild(tr);
+      });
+    }
+
+    function openEditStudent(id){
+      const students = DB.get(DB.studentsKey);
+      const s = students.find(x=>x.id===id);
+      if(!s) return;
+      $('studentId').value = s.id;
+      $('studentName').value = s.name;
+      $('studentRoll').value = s.roll;
+      $('studentClass').value = s.class;
+      $('studentContact').value = s.contact || '';
+      $('studentFees').value = s.feesDue || 0;
+      new bootstrap.Modal($('#studentModal')).show();
+    }
+
+    function deleteStudent(id){
+      if(!confirm('Delete student?')) return;
+      let arr = DB.get(DB.studentsKey).filter(s=>s.id!==id);
+      DB.set(DB.studentsKey,arr);
+      renderStudents($('searchStudents').value || '');
+      updateDashboard();
+    }
+
+    $('studentForm').addEventListener('submit', function(e){
+      e.preventDefault();
+      const id = Number($('studentId').value) || Date.now();
+      const s = { id, name: $('studentName').value.trim(), roll: $('studentRoll').value.trim(), class: $('studentClass').value.trim(), contact: $('studentContact').value.trim(), feesDue: Number($('studentFees').value || 0) };
+      let arr = DB.get(DB.studentsKey).filter(x=>x.id!==id);
+      arr.push(s);
+      DB.set(DB.studentsKey, arr.sort((a,b)=>a.id-b.id));
+      bootstrap.Modal.getInstance($('#studentModal')).hide();
+      this.reset();
+      renderStudents($('searchStudents').value || '');
+      updateDashboard();
+    });
+
+    // --- Teachers ---
+    function renderTeachers(filter=''){
+      const arr = DB.get(DB.teachersKey);
+      const tbody = $('teachersTable'); tbody.innerHTML='';
+      const f = filter.trim().toLowerCase();
+      arr.forEach((t,i)=>{
+        if(f && !(t.name+t.subject+(t.contact||'')).toLowerCase().includes(f)) return;
+        const tr = document.createElement('tr');
+        tr.innerHTML = `<td>${i+1}</td><td>${t.name}</td><td>${t.subject||''}</td><td>${t.contact||''}</td>
+          <td><button class="btn btn-sm btn-outline-primary me-1" onclick="openEditTeacher(${t.id})">Edit</button>
+          <button class="btn btn-sm btn-outline-danger" onclick="deleteTeacher(${t.id})">Delete</button></td>`;
+        tbody.appendChild(tr);
+      });
+    }
+
+    function openEditTeacher(id){
+      const t = DB.get(DB.teachersKey).find(x=>x.id===id);
+      if(!t) return;
+      $('teacherId').value = t.id;
+      $('teacherName').value = t.name;
+      $('teacherSubject').value = t.subject || '';
+      $('teacherContact').value = t.contact || '';
+      new bootstrap.Modal($('#teacherModal')).show();
+    }
+
+    function deleteTeacher(id){
+      if(!confirm('Delete teacher?')) return;
+      const arr = DB.get(DB.teachersKey).filter(t=>t.id!==id);
+      DB.set(DB.teachersKey, arr);
+      renderTeachers($('searchTeachers').value || '');
+      updateDashboard();
+    }
+
+    $('teacherForm').addEventListener('submit', function(e){
+      e.preventDefault();
+      const id = Number($('teacherId').value) || Date.now();
+      const t = { id, name: $('teacherName').value.trim(), subject: $('teacherSubject').value.trim(), contact: $('teacherContact').value.trim() };
+      let arr = DB.get(DB.teachersKey).filter(x=>x.id!==id);
+      arr.push(t); DB.set(DB.teachersKey, arr.sort((a,b)=>a.id-b.id));
+      bootstrap.Modal.getInstance($('#teacherModal')).hide();
+      this.reset();
+      renderTeachers($('searchTeachers').value || '');
+      updateDashboard();
+    });
+
+    // --- Fees ---
+    function renderFees(filter=''){
+      const arr = DB.get(DB.feesKey);
+      const tbody = $('feesTable'); tbody.innerHTML='';
+      const f = filter.trim().toLowerCase();
+      arr.forEach((r,i)=>{
+        if(f && !(r.student+r.class+r.roll+(r.status||'')).toLowerCase().includes(f)) return;
+        const tr = document.createElement('tr');
+        tr.innerHTML = `<td>${i+1}</td><td>${r.student}</td><td>${r.class}</td><td>${r.roll}</td><td>₹${Number(r.amount)}</td><td><span class="badge ${r.status==='Paid'?'bg-success':'bg-danger'}">${r.status}</span></td>
+          <td><button class="btn btn-sm btn-outline-primary me-1" onclick="openEditFee(${r.id})">Edit</button>
+          <button class="btn btn-sm btn-outline-danger" onclick="deleteFee(${r.id})">Delete</button></td>`;
+        tbody.appendChild(tr);
+      });
+    }
+
+    function openEditFee(id){
+      const f = DB.get(DB.feesKey).find(x=>x.id===id);
+      if(!f) return;
+      $('feeId').value = f.id;
+      $('feeStudent').value = f.student;
+      $('feeClass').value = f.class;
+      $('feeRoll').value = f.roll;
+      $('feeAmount').value = f.amount;
+      $('feeStatus').value = f.status;
+      new bootstrap.Modal($('#feeModal')).show();
+    }
+
+    function deleteFee(id){
+      if(!confirm('Delete fee record?')) return;
+      const arr = DB.get(DB.feesKey).filter(x=>x.id!==id);
+      DB.set(DB.feesKey, arr);
+      renderFees($('searchFees').value || '');
+      updateDashboard();
+    }
+
+    $('feeForm').addEventListener('submit', function(e){
+      e.preventDefault();
+      const id = Number($('feeId').value) || Date.now();
+      const r = { id, student: $('feeStudent').value.trim(), class: $('feeClass').value.trim(), roll: $('feeRoll').value.trim(), amount: Number($('feeAmount').value||0), status: $('feeStatus').value };
+      let arr = DB.get(DB.feesKey).filter(x=>x.id!==id);
+      arr.push(r); DB.set(DB.feesKey, arr.sort((a,b)=>a.id-b.id));
+      bootstrap.Modal.getInstance($('#feeModal')).hide();
+      this.reset();
+      renderFees($('searchFees').value || '');
+      updateDashboard();
+    });
+
+    // --- Exams ---
+    function renderExams(filter=''){
+      const arr = DB.get(DB.examsKey);
+      const tbody = $('examsTable'); tbody.innerHTML='';
+      const f = filter.trim().toLowerCase();
+      arr.forEach((e,i)=>{
+        if(f && !(e.examName+e.subject+e.class+(e.status||'')).toLowerCase().includes(f)) return;
+        const tr = document.createElement('tr');
+        tr.innerHTML = `<td>${i+1}</td><td>${e.examName}</td><td>${e.subject}</td><td>${e.class}</td><td>${e.date||''}</td><td><span class="badge ${e.status==='Upcoming'?'bg-primary':'bg-success'}">${e.status}</span></td>
+          <td><button class="btn btn-sm btn-outline-primary me-1" onclick="openEditExam(${e.id})">Edit</button>
+          <button class="btn btn-sm btn-outline-danger" onclick="deleteExam(${e.id})">Delete</button></td>`;
+        tbody.appendChild(tr);
+      });
+    }
+
+    function openEditExam(id){
+      const e = DB.get(DB.examsKey).find(x=>x.id===id);
+      if(!e) return;
+      $('examId').value = e.id;
+      $('examNameInput').value = e.examName;
+      $('examSubjectInput').value = e.subject || '';
+      $('examClassInput').value = e.class || '';
+      $('examDateInput').value = e.date || '';
+      $('examStatusInput').value = e.status || 'Upcoming';
+      new bootstrap.Modal($('#examModal')).show();
+    }
+
+    function deleteExam(id){
+      if(!confirm('Delete exam?')) return;
+      const arr = DB.get(DB.examsKey).filter(x=>x.id!==id);
+      DB.set(DB.examsKey, arr);
+      renderExams($('searchExams').value || '');
+      updateDashboard();
+    }
+
+    $('examFormModal').addEventListener('submit', function(e){
+      e.preventDefault();
+      const id = Number($('examId').value) || Date.now();
+      const ex = { id, examName: $('examNameInput').value.trim(), subject: $('examSubjectInput').value.trim(), class: $('examClassInput').value.trim(), date: $('examDateInput').value, status: $('examStatusInput').value };
+      let arr = DB.get(DB.examsKey).filter(x=>x.id!==id);
+      arr.push(ex); DB.set(DB.examsKey, arr.sort((a,b)=>a.id-b.id));
+      bootstrap.Modal.getInstance($('#examModal')).hide();
+      this.reset();
+      renderExams($('searchExams').value || '');
+      updateDashboard();
+    });
+
+    // --- Search boxes ---
+    $('searchStudents').addEventListener('input', e=> renderStudents(e.target.value));
+    $('searchTeachers').addEventListener('input', e=> renderTeachers(e.target.value));
+    $('searchFees').addEventListener('input', e=> renderFees(e.target.value));
+    $('searchExams').addEventListener('input', e=> renderExams(e.target.value));
+
+    // Global search (search across all text fields)
+    $('globalSearch').addEventListener('input', function(){
+      const q = this.value.trim().toLowerCase();
+      if(!q) { // reset
+        renderStudents(''); renderTeachers(''); renderFees(''); renderExams('');
+        return;
+      }
+      renderStudents(q); renderTeachers(q); renderFees(q); renderExams(q);
+      // also highlight dashboard if matches
+    });
+
+    // --- Exports ---
+    $('exportStudentsBtn').addEventListener('click', ()=>{
+      const rows = [['ID','Name','Roll','Class','Contact','FeesDue']];
+      DB.get(DB.studentsKey).forEach(s => rows.push([s.id,s.name,s.roll,s.class,s.contact||'',s.feesDue||0]));
+      downloadCSV('students.csv', toCSV(rows));
+    });
+    $('exportTeachersBtn').addEventListener('click', ()=>{
+      const rows = [['ID','Name','Subject','Contact']];
+      DB.get(DB.teachersKey).forEach(t => rows.push([t.id,t.name,t.subject||'',t.contact||'']));
+      downloadCSV('teachers.csv', toCSV(rows));
+    });
+    $('exportFeesBtn').addEventListener('click', ()=>{
+      const rows = [['ID','Student','Class','Roll','Amount','Status']];
+      DB.get(DB.feesKey).forEach(f => rows.push([f.id,f.student,f.class,f.roll,f.amount,f.status]));
+      downloadCSV('fees.csv', toCSV(rows));
+    });
+    $('exportExamsBtn').addEventListener('click', ()=>{
+      const rows = [['ID','ExamName','Subject','Class','Date','Status']];
+      DB.get(DB.examsKey).forEach(x => rows.push([x.id,x.examName,x.subject,x.class,x.date,x.status]));
+      downloadCSV('exams.csv', toCSV(rows));
+    });
+    $('exportAllBtn').addEventListener('click', ()=>{
+      $('exportStudentsBtn').click(); setTimeout(()=> $('exportTeachersBtn').click(),200); setTimeout(()=> $('exportFeesBtn').click(),400); setTimeout(()=> $('exportExamsBtn').click(),600);
+    });
+
+    // --- Dashboard charts & update ---
+    let chartPeople, chartFees, chartExams;
+    function updateDashboard(){
+      const students = DB.get(DB.studentsKey);
+      const teachers = DB.get(DB.teachersKey);
+      const fees = DB.get(DB.feesKey);
+      const exams = DB.get(DB.examsKey);
+
+      $('statStudents').textContent = students.length;
+      $('statTeachers').textContent = teachers.length;
+      const totalCollected = fees.filter(f=>f.status==='Paid').reduce((s,x)=>s+Number(x.amount||0),0);
+      $('statFees').textContent = '₹' + totalCollected;
+      $('statExams').textContent = exams.filter(e=>e.status==='Upcoming').length;
+
+      // People chart
+      const ctxP = document.getElementById('chartPeople').getContext('2d');
+      if(chartPeople) chartPeople.destroy();
+      chartPeople = new Chart(ctxP, { type:'bar', data:{ labels:['Students','Teachers'], datasets:[{ label:'Count', data:[students.length, teachers.length], backgroundColor:['#0d6efd','#198754'] }] }, options:{ responsive:true, maintainAspectRatio:false } });
+
+      // Fees doughnut
+      const paid = fees.filter(f=>f.status==='Paid').length;
+      const pending = fees.filter(f=>f.status==='Pending').length;
+      const ctxF = document.getElementById('chartFees').getContext('2d');
+      if(chartFees) chartFees.destroy();
+      chartFees = new Chart(ctxF, { type:'doughnut', data:{ labels:['Paid','Pending'], datasets:[{ data:[paid,pending], backgroundColor:['#198754','#dc3545'] }] }, options:{ responsive:true, maintainAspectRatio:false } });
+
+      // Exams pie
+      const up = exams.filter(e=>e.status==='Upcoming').length;
+      const comp = exams.filter(e=>e.status==='Completed').length;
+      const ctxE = document.getElementById('chartExams').getContext('2d');
+      if(chartExams) chartExams.destroy();
+      chartExams = new Chart(ctxE, { type:'pie', data:{ labels:['Upcoming','Completed'], datasets:[{ data:[up,comp], backgroundColor:['#0d6efd','#28a745'] }] }, options:{ responsive:true, maintainAspectRatio:false } });
+    }
+
+    // --- Settings actions ---
+    $('resetDemoBtn').addEventListener('click', ()=>{
+      if(!confirm('Reset demo data? This will overwrite current data.')) return;
+      localStorage.removeItem(DB.studentsKey);
+      localStorage.removeItem(DB.teachersKey);
+      localStorage.removeItem(DB.feesKey);
+      localStorage.removeItem(DB.examsKey);
+      localStorage.removeItem('edu_demo');
+      initDemoData();
+      refreshAll();
+      alert('Demo data restored.');
+    });
+
+    $('clearAllBtn').addEventListener('click', ()=>{
+      if(!confirm('Clear ALL localStorage? This will remove everything.')) return;
+      localStorage.clear();
+      refreshAll();
+      alert('Local storage cleared.');
+    });
+
+    // refresh all renders
+    function refreshAll(){
+      initDemoData();
+      renderStudents(''); renderTeachers(''); renderFees(''); renderExams('');
+      updateDashboard();
+    }
+
+    // initial load
+    initDemoData();
+    refreshAll();
+
+    // search from global header — trigger filtering on current page also
+    $('globalSearch').addEventListener('input', function(){
+      const q = this.value.trim();
+      renderStudents(q); renderTeachers(q); renderFees(q); renderExams(q);
+    });
+
+    // expose some functions to global for inline onclicks
+    window.openEditStudent = openEditStudent;
+    window.deleteStudent = deleteStudent;
+    window.openEditTeacher = openEditTeacher;
+    window.deleteTeacher = deleteTeacher;
+    window.openEditFee = openEditFee;
+    window.deleteFee = deleteFee;
+    window.openEditExam = openEditExam;
+    window.deleteExam = deleteExam;
+
+    // show dashboard by default
+    showPage('dashboard');
+  </script>
+</body>
+</html>

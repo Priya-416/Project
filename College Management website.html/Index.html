@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Greenfield College Management</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    body {
+      background-color: #f8f9fa;
+    }
+    .hero {
+      background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)),
+                  url('https://source.unsplash.com/1600x600/?school,college') center/cover no-repeat;
+      color: white;
+      padding: 120px 20px;
+      text-align: center;
+    }
+    .card {
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .card:hover {
+      transform: scale(1.05);
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    }
+    footer {
+      background-color: #0d6efd;
+      color: white;
+      padding: 20px 0;
+    }
+    footer a {
+      color: white;
+      text-decoration: none;
+    }
+    footer a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary sticky-top shadow">
+  <div class="container">
+    <a class="navbar-brand fw-bold" href="index.html">Greenfield College</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item"><a class="nav-link active" href="Index.html">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="About.html">About</a></li>
+        <li class="nav-item"><a class="nav-link" href="Contact.html">Contact</a></li>
+        <li class="nav-item"><a class="nav-link" href="Login.html">Login</a></li>
+        <li class="nav-item"><a class="nav-link" href="Registration.html">Register</a></li>
+        <li class="nav-item"><a class="nav-link" href="Students.html">Students</a></li>
+        <li class="nav-item"><a class="nav-link" href="Teachers.html">Teachers</a></li>
+        <li class="nav-item"><a class="nav-link" href="Fees.html">Fees</a></li>
+        <li class="nav-item"><a class="nav-link" href="Exam.html">Exam</a></li>
+        <li class="nav-item"><a class="nav-link" href="Dashboard.html">Dashboard</a></li>
+        <li class="nav-item"><a class="nav-link" href="Admin.html">Admin</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- Hero Section -->
+<section class="hero">
+  <div class="container">
+    <h1 class="display-4 fw-bold">Welcome to Greenfield College</h1>
+    <p class="lead">Your one-stop solution for managing Students, Teachers, Classes, Exams & Fees!</p>
+    <!-- Updated Button: Opens Modal Instead of Redirect -->
+    <button class="btn btn-light btn-lg mt-3" data-bs-toggle="modal" data-bs-target="#learnMoreModal">
+      Learn More
+    </button>
+  </div>
+</section>
+
+<!-- ================= Learn More Modal ================= -->
+<div class="modal fade" id="learnMoreModal" tabindex="-1" aria-labelledby="learnMoreModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-lg modal-dialog-centered">
+    <div class="modal-content shadow-lg">
+      <div class="modal-header bg-primary text-white">
+        <h5 class="modal-title" id="learnMoreModalLabel">About Greenfield College</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body text-center">
+        <!-- Image Inside Modal -->
+        <img src="data:image/jpeg;base64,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" class="img-fluid rounded mb-3" alt="About College">
+        <p>
+          "Greenfields college" refers to a group of colleges, including Green Field College in Sitapur, Uttar Pradesh, a co-educational institution offering commerce, arts, and bachelor's degrees; GreenFields College (Hyderabad), which emphasizes modern technology, internships, and state-of-the-art infrastructure; and Greenfield College (various locations), a registered higher learning institution with programs in agriculture, health sciences, and business. 
+Here's a summary of the different institutions:
+Green Field College, Sitapur 
+Location: Sitapur, Uttar Pradesh, India
+Established: 2011
+Programs: Offers commerce, arts, and bachelor's degrees.
+Focus: A co-educational business college.
+GreenFields College (Hyderabad)
+Focus: Integrates cutting-edge technology and modern teaching methods. 
+Partnerships: Has established partnerships with leading companies for internships. 
+Infrastructure: Boasts state-of-the-art facilities, including modern classrooms, labs, and libraries. 
+Career Services: Dedicated career services team supports students with internships and career planning. 
+Greenfield College (various) 
+General: A registered higher learning institution.
+Programs: Offers programs in health sciences, agriculture, and business studies.
+GreenFields College – Training and Development
+GreenFields College integrates cutting-edge technology and modern teaching methods into the curriculum, ensuring that our students...
+
+GreenFields College
+
+ABOUT GREEN FIELDS
+Our college has established strong partnerships with leading companies across various industries to provide students with valuable...
+
+GREEN FIELDS INSTITUTIONS
+Greenfield College - Facebook
+Greenfield College. ... Greenfield College is a registered higher learning institution offering programmes in agriculture, educati...
+
+Facebook
+
+Show all
+
+        </p>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+
+
+<!-- Dashboard Cards -->
+<div class="container my-5">
+  <h2 class="text-center mb-4">Quick Overview</h2>
+  <div class="row g-4">
+    <div class="col-md-3">
+      <div class="card text-center p-3 shadow">
+        <h5>Total Students</h5>
+        <h3 class="text-primary" id="totalStudents">0</h3>
+      </div>
+    </div>
+    <div class="col-md-3">
+      <div class="card text-center p-3 shadow">
+        <h5>Total Teachers</h5>
+        <h3 class="text-success" id="totalTeachers">0</h3>
+      </div>
+    </div>
+    <div class="col-md-3">
+      <div class="card text-center p-3 shadow">
+        <h5>Total Classes</h5>
+        <h3 class="text-warning" id="totalClasses">0</h3>
+      </div>
+    </div>
+    <div class="col-md-3">
+      <div class="card text-center p-3 shadow">
+        <h5>Exams Scheduled</h5>
+        <h3 class="text-danger" id="totalExams">0</h3>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Announcements -->
+<div class="container my-5">
+  <h2 class="text-center mb-4">Latest Announcements</h2>
+  <ul class="list-group shadow" id="announcementsList"></ul>
+</div>
+
+<!-- Footer -->
+<footer class="site-footer mt-5 text-white" style="background: linear-gradient(135deg,#0d6efd,#0a58ca);">
+  <div class="container py-5">
+    <div class="row gy-4">
+      <!-- College Brand -->
+      <div class="col-md-4">
+        <h4 class="fw-bold">Greenfield College</h4>
+        <p class="small text-light">Smart solutions for schools & colleges. Simplify administration and enhance learning experience.</p>
+        <div class="mt-2">
+          <a href="#" class="btn btn-outline-light btn-sm me-1"><i class="bi bi-facebook"></i></a>
+          <a href="#" class="btn btn-outline-light btn-sm me-1"><i class="bi bi-twitter"></i></a>
+          <a href="#" class="btn btn-outline-light btn-sm"><i class="bi bi-linkedin"></i></a>
+        </div>
+      </div>
+
+      <!-- Quick Links -->
+      <div class="col-md-2">
+        <h5>Quick Links</h5>
+        <ul class="list-unstyled small">
+          <li><a href="Index.html" class="text-light">Home</a></li>
+          <li><a href="About.html" class="text-light">About</a></li>
+          <li><a href="Contact.html" class="text-light">Contact</a></li>
+          <li><a href="Dashboard.html" class="text-light">Dashboard</a></li>
+        </ul>
+      </div>
+
+      <!-- Contact Info -->
+      <div class="col-md-3">
+        <h5>Contact Us</h5>
+        <p class="small mb-1"><i class="bi bi-geo-alt-fill"></i> 123, Main Street, City, Country</p>
+        <p class="small mb-1"><i class="bi bi-telephone-fill"></i> <a href="tel:+919876543210" class="text-light">+91 98765 43210</a></p>
+        <p class="small"><i class="bi bi-envelope-fill"></i> <a href="mailto:support@greenfieldcollege.com" class="text-light">support@greenfieldcollege.com</a></p>
+      </div>
+
+      <!-- Newsletter -->
+      <div class="col-md-3">
+        <h5>Newsletter</h5>
+        <p class="small text-light">Subscribe to get latest updates about courses & events.</p>
+        <form class="d-flex gap-2" onsubmit="subscribeNewsletter(event)">
+          <input type="email" class="form-control form-control-sm" placeholder="Your email" required>
+          <button class="btn btn-sm btn-light" type="submit">Subscribe</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Footer Bottom -->
+    <div class="footer-bottom mt-4 pt-3 border-top border-light d-flex flex-column flex-md-row justify-content-between small text-light">
+      <div>© <span id="currentYear"></span> Greenfield College. All Rights Reserved.</div>
+      <div>
+        <a href="#" class="text-light me-2">Privacy</a>|
+        <a href="#" class="text-light mx-2">Terms</a>|
+        <a href="#" class="text-light ms-2">Sitemap</a>
+      </div>
+    </div>
+  </div>
+
+  <button id="backToTop" class="btn btn-primary position-fixed rounded-circle shadow" style="bottom:20px;right:20px;display:none;width:45px;height:45px;font-weight:bold;">↑</button>
+</footer>
+
+<!-- JS -->
+<script>
+  document.getElementById('currentYear').textContent = new Date().getFullYear();
+
+  function subscribeNewsletter(e){
+    e.preventDefault();
+    const email = e.target.querySelector('input[type="email"]').value;
+    alert('Thanks! ' + email + ' has been subscribed (demo).');
+    e.target.reset();
+  }
+
+  const backBtn = document.getElementById('backToTop');
+  window.addEventListener('scroll', () => {
+    backBtn.style.display = window.scrollY > 300 ? 'block' : 'none';
+  });
+  backBtn.addEventListener('click', () => {
+    window.scrollTo({ top:0, behavior:'smooth' });
+  });
+
+  // Dynamic Dashboard Stats
+  const students = JSON.parse(localStorage.getItem("students")) || [];
+  const teachers = JSON.parse(localStorage.getItem("teachers")) || [];
+  const exams = JSON.parse(localStorage.getItem("exams")) || [];
+  const classes = JSON.parse(localStorage.getItem("classes")) || [];
+
+  document.getElementById("totalStudents").textContent = students.length;
+  document.getElementById("totalTeachers").textContent = teachers.length;
+  document.getElementById("totalExams").textContent = exams.length;
+  document.getElementById("totalClasses").textContent = classes.length || 35;
+
+  const announcements = [
+    "📢 Annual Day Celebration - 15th Sept 2025",
+    "🎓 Exam Results Published - Check Results Page",
+    "🏆 Sports Meet Registration Open",
+    "📚 New Academic Session Starts - 1st Oct 2025"
+  ];
+
+  const announcementsList = document.getElementById("announcementsList");
+  announcements.forEach(item => {
+    const li = document.createElement("li");
+    li.className = "list-group-item";
+    li.textContent = item;
+    announcementsList.appendChild(li);
+  });
+
+  const navLinks = document.querySelectorAll(".nav-link");
+  navLinks.forEach(link => {
+    if (link.href === window.location.href) link.classList.add("active");
+  });
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

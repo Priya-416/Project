@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard | EduManage</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    body {
+      background-color: #f8f9fa;
+    }
+    .container {
+      margin-top: 30px;
+    }
+    .card {
+      border-radius: 10px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+      padding: 15px;
+    }
+    .stats-card {
+      background: #fff;
+      text-align: center;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    }
+    .stats-card h3 {
+      font-size: 28px;
+      margin-bottom: 5px;
+    }
+    footer {
+      background-color: #0d6efd;
+      color: white;
+      padding: 20px 0;
+      margin-top: 30px;
+    }
+    footer a { color: white; text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+  <div class="container">
+    <a class="navbar-brand fw-bold" href="index.html">Greenfield College</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item"><a class="nav-link active" href="Index.html">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="About.html">About</a></li>
+        <li class="nav-item"><a class="nav-link" href="Contact.html">Contact</a></li>
+        <li class="nav-item"><a class="nav-link" href="Login.html">Login</a></li>
+        <li class="nav-item"><a class="nav-link" href="Registration.html">Register</a></li>
+        <li class="nav-item"><a class="nav-link" href="Student.html">Student</a></li>
+        <li class="nav-item"><a class="nav-link" href="Teachers.html">Teachers</a></li>
+        <li class="nav-item"><a class="nav-link" href="Fees.html">Fees</a></li>
+        <li class="nav-item"><a class="nav-link" href="Exam.html">Exam</a></li>
+        <li class="nav-item"><a class="nav-link" href="Fees.html">Fees</a></li>
+        <li class="nav-item"><a class="nav-link" href="Dashboard.html">Dashboard</a></li>
+        <li class="nav-item"><a class="nav-link" href="Admin.html">Admin</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+
+<!-- Main Container -->
+<div class="container">
+  <h2 class="text-center mb-4">📊 School & College Dashboard</h2>
+
+  <!-- Statistics -->
+  <div class="row g-3 mb-4">
+    <div class="col-md-3">
+      <div class="stats-card">
+        <h3 id="totalStudents">0</h3>
+        <p class="fw-bold text-primary">Total Students</p>
+      </div>
+    </div>
+    <div class="col-md-3">
+      <div class="stats-card">
+        <h3 id="totalTeachers">0</h3>
+        <p class="fw-bold text-success">Total Teachers</p>
+      </div>
+    </div>
+    <div class="col-md-3">
+      <div class="stats-card">
+        <h3 id="totalFees">₹0</h3>
+        <p class="fw-bold text-warning">Total Fees Collected</p>
+      </div>
+    </div>
+    <div class="col-md-3">
+      <div class="stats-card">
+        <h3 id="totalExams">0</h3>
+        <p class="fw-bold text-danger">Upcoming Exams</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Charts Section -->
+  <div class="row g-4">
+    <!-- Students vs Teachers Chart -->
+    <div class="col-md-6">
+      <div class="card">
+        <h5 class="text-center">Students vs Teachers</h5>
+        <canvas id="studentsTeachersChart" height="250"></canvas>
+      </div>
+    </div>
+
+    <!-- Fees Collection Chart -->
+    <div class="col-md-6">
+      <div class="card">
+        <h5 class="text-center">Fees Collection Status</h5>
+        <canvas id="feesChart" height="250"></canvas>
+      </div>
+    </div>
+  </div>
+
+  <div class="row g-4 mt-4">
+    <!-- Exams Chart -->
+    <div class="col-md-12">
+      <div class="card">
+        <h5 class="text-center">Exam Status</h5>
+        <canvas id="examChart" height="250"></canvas>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Footer -->
+<footer class="site-footer mt-5 text-white" style="background: linear-gradient(135deg,#0d6efd,#0a58ca);">
+  <div class="container py-5">
+    <div class="row gy-4">
+      <!-- College Brand -->
+      <div class="col-md-4">
+        <h4 class="fw-bold">EduManage</h4>
+        <p class="small text-light">Smart solutions for schools & colleges. Simplify administration and enhance learning experience.</p>
+        <div class="mt-2">
+          <a href="#" class="btn btn-outline-light btn-sm me-1" aria-label="Facebook">
+            <i class="bi bi-facebook"></i>
+          </a>
+          <a href="#" class="btn btn-outline-light btn-sm me-1" aria-label="Twitter">
+            <i class="bi bi-twitter"></i>
+          </a>
+          <a href="#" class="btn btn-outline-light btn-sm" aria-label="LinkedIn">
+            <i class="bi bi-linkedin"></i>
+          </a>
+        </div>
+      </div>
+
+      <!-- Quick Links -->
+      <div class="col-md-2">
+        <h5>Quick Links</h5>
+        <ul class="list-unstyled small">
+          <li><a href="Index.html" class="text-light">Home</a></li>
+          <li><a href="About.html" class="text-light">About</a></li>
+          <li><a href="Contact.html" class="text-light">Contact</a></li>
+          <li><a href="Dashboard.html" class="text-light">Dashboard</a></li>
+        </ul>
+      </div>
+
+      <!-- Contact Info -->
+      <div class="col-md-3">
+        <h5>Contact Us</h5>
+        <p class="small mb-1"><i class="bi bi-geo-alt-fill"></i> 123, Main Street, City, Country</p>
+        <p class="small mb-1"><i class="bi bi-telephone-fill"></i> <a href="tel:+919876543210" class="text-light">+91 98765 43210</a></p>
+        <p class="small"><i class="bi bi-envelope-fill"></i> <a href="mailto:support@edumanage.com" class="text-light">support@edumanage.com</a></p>
+      </div>
+
+      <!-- Newsletter -->
+      <div class="col-md-3">
+        <h5>Newsletter</h5>
+        <p class="small text-light">Subscribe to get latest updates about courses & events.</p>
+        <form class="d-flex gap-2" onsubmit="subscribeNewsletter(event)">
+          <input type="email" class="form-control form-control-sm" placeholder="Your email" required>
+          <button class="btn btn-sm btn-light" type="submit">Subscribe</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Footer Bottom -->
+    <div class="footer-bottom mt-4 pt-3 border-top border-light d-flex flex-column flex-md-row justify-content-between small text-light">
+      <div>© <span id="currentYear"></span> EduManage. All Rights Reserved.</div>
+      <div>
+        <a href="#" class="text-light me-2">Privacy</a>|
+        <a href="#" class="text-light mx-2">Terms</a>|
+        <a href="#" class="text-light ms-2">Sitemap</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Back to Top Button -->
+  <button id="backToTop" class="btn btn-primary position-fixed rounded-circle shadow" style="bottom:20px;right:20px;display:none; width:45px; height:45px; font-weight:bold;">↑</button>
+</footer>
+
+<!-- JS -->
+<script>
+  // Set current year dynamically
+  document.getElementById('currentYear').textContent = new Date().getFullYear();
+
+  // Newsletter subscription demo
+  function subscribeNewsletter(e){
+    e.preventDefault();
+    const email = e.target.querySelector('input[type="email"]').value;
+    alert('Thanks! ' + email + ' has been subscribed (demo).');
+    e.target.reset();
+  }
+
+  // Back to top button
+  const backBtn = document.getElementById('backToTop');
+  window.addEventListener('scroll', () => {
+    if(window.scrollY > 300) backBtn.style.display = 'block';
+    else backBtn.style.display = 'none';
+  });
+  backBtn.addEventListener('click', () => {
+    window.scrollTo({ top:0, behavior:'smooth' });
+  });
+</script>
+
+<!-- Optional Bootstrap Icons -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+
+
+<script>
+  // Fetching localStorage Data
+  let students = JSON.parse(localStorage.getItem("students")) || [];
+  let teachers = JSON.parse(localStorage.getItem("teachers")) || [];
+  let feesData = JSON.parse(localStorage.getItem("fees")) || [];
+  let exams = JSON.parse(localStorage.getItem("exams")) || [];
+
+  // Set Dashboard Stats
+  document.getElementById("totalStudents").textContent = students.length;
+  document.getElementById("totalTeachers").textContent = teachers.length;
+
+  let totalFees = feesData.reduce((sum, f) => sum + Number(f.amount), 0);
+  document.getElementById("totalFees").textContent = `₹${totalFees}`;
+
+  let upcomingExams = exams.filter(e => e.status === "Upcoming").length;
+  document.getElementById("totalExams").textContent = upcomingExams;
+
+  // Students vs Teachers Chart
+  new Chart(document.getElementById("studentsTeachersChart"), {
+    type: "bar",
+    data: {
+      labels: ["Students", "Teachers"],
+      datasets: [{
+        label: "Count",
+        data: [students.length, teachers.length],
+        backgroundColor: ["#0d6efd", "#198754"]
+      }]
+    }
+  });
+
+  // Fees Collection Chart
+  let paidFees = feesData.filter(f => f.status === "Paid").length;
+  let pendingFees = feesData.filter(f => f.status === "Pending").length;
+
+  new Chart(document.getElementById("feesChart"), {
+    type: "doughnut",
+    data: {
+      labels: ["Paid", "Pending"],
+      datasets: [{
+        data: [paidFees, pendingFees],
+        backgroundColor: ["#198754", "#dc3545"]
+      }]
+    }
+  });
+
+  // Exam Status Chart
+  let upcoming = exams.filter(e => e.status === "Upcoming").length;
+  let completed = exams.filter(e => e.status === "Completed").length;
+
+  new Chart(document.getElementById("examChart"), {
+    type: "pie",
+    data: {
+      labels: ["Upcoming", "Completed"],
+      datasets: [{
+        data: [upcoming, completed],
+        backgroundColor: ["#0d6efd", "#28a745"]
+      }]
+    }
+  });
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

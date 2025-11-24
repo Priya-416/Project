@@ -1,0 +1,406 @@
+/*=== Header profile ====*/
+
+.upstudy-header-profile-menu-items {
+    position: relative;
+}
+.upstudy-header-profile-submenu {
+    display: flex;
+    gap: 10px;
+}
+.upstudy-header-profile-menu-items .upstudy-header-submenu {
+    position: absolute;
+    z-index: 999;
+    width: 240px;
+    top: 48px;
+    right: -35px;
+    transition: .3s;
+    height: auto;
+    background-color: #fff;
+    visibility: hidden;
+    opacity: 0;
+    border-radius: 5px;
+    transition: all 0.3s ease-in-out;
+    transform: translateY(20px);
+    box-shadow: 0px 10px 40px rgba(0, 0, 0, 0.08);
+}
+.upstudy-header-profile-menu-items:hover .upstudy-header-submenu {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    -webkit-transform: translateY(0);
+    -ms-transform: translateY(0);
+    transform: translateY(0);
+}
+.upstudy-header-profile-menu-items .upstudy-header-submenu:before {
+    top: -7.5px;
+    content: '';
+    position: absolute;
+    right: 35px;
+    transform: rotate(45deg);
+    box-shadow: -2px -2px 10px -5px rgba(0, 0, 0, 0.2);
+    border-top: 7.5px solid #ffffff;
+    border-bottom: 7.5px solid transparent;
+    border-left: 7.5px solid #ffffff;
+    border-right: 7.5px solid #ffffff;
+}
+.upstudy-header-submenu {
+    width: 100%;
+    position: relative;
+    padding: 20px;
+}
+.upstudy-submenu-links>ul {
+    margin-bottom: 0;
+    padding-left: 0;
+}
+.upstudy-header-submenu li {
+    list-style: none;
+    margin: 7px 0;
+}
+.upstudy-header-submenu li a {
+    display: flex;
+    gap: 5px;
+    align-items: center;
+}
+.upstudy-header-submenu .upstudy-profile-name {
+    font-weight: 700;
+    color: var(--upstudy-heading-color);
+}
+.upstudy-avatar-arrow i {
+    font-size: 13px;
+}
+.upstudy-avatar {
+    display: inline-flex;
+    flex-shrink: 0;
+    height: 36px;
+    width: 36px;
+    background-color: #fff;
+    box-shadow: 0px 0px 0px 1px var(--upstudy-color-border);
+    border-radius: 100px;
+    overflow: hidden;
+}
+.upstudy-submenu-links i.dt-icon-lightbulb{
+    font-size: 18px;
+}
+/*=== Login/Register PopUp ====*/
+
+.upstudy-login-form-popup {
+    position: fixed;
+    top: 0px;
+    left: 0;
+    right: 0;
+    height: 100%;
+    width: 100%;
+    z-index: -999;
+    -webkit-transform-origin: top center;
+    -ms-transform-origin: top center;
+    transform-origin: top center;
+    opacity: 0;
+}
+.upstudy-login-form-popup.login-popup-visible {
+    opacity: 1;
+    z-index: 1055;
+    transition: opacity 0.15s linear;
+}
+.upstudy-login-popup-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: -999;
+    opacity: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: #000;
+    overflow-x: hidden;
+    overflow-y: auto;
+}
+.upstudy-login-popup-overlay.active {
+    opacity: .65;
+    z-index: 1050;
+    transition: opacity 0.15s linear;
+}
+.upstudy-login-form-popup .upstudy-login-form-inner {
+    transition: transform 0.3s ease-out;
+    transform: translate(0, -50px);
+    max-width: 500px;
+    margin: 10% auto 10%;
+    position: relative;
+}
+.upstudy-login-form-popup .upstudy-login-popup-close {
+    position: absolute;
+    content: '';
+    right: 35px;
+    top: 17px;
+    z-index: 1;
+}
+.upstudy-login-form-popup .upstudy-login-popup-close button {
+    font-size: 18px;
+    color: var(--upstudy-heading-color);
+    border: 0;
+    padding: 0;
+}
+.upstudy-login-form-popup .upstudy-login-popup-close button:hover {
+    color: var(--upstudy-primary-color);
+}
+.upstudy-login-form-popup.login-popup-visible .upstudy-login-form-inner {
+    transform: none;
+}
+.upstudy-login-form-popup .upstudy-login-form-content {
+    padding: 70px 50px;
+    border-radius: 5px;
+    max-width: 470px;
+    margin: 0 auto;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    pointer-events: auto;
+    background-color: #fff;
+    background-clip: padding-box;
+    border: 0px solid rgba(0, 0, 0, 0.2);
+    outline: 0;
+}
+.upstudy-login-form-inner input[type="password"], .upstudy-login-form-inner input[type="email"], .upstudy-login-form-inner input[type="text"] {
+    border: 1px solid var(--upstudy-color-border);
+    height: 50px;
+    box-shadow: none;
+    padding: 0 20px;
+    outline: none;
+    border-radius: 5px;
+    color: var(--upstudy-heading-color);
+    line-height: normal;
+    background: var(--upstudy-color-white);
+    width: 100%;
+    font-family: var(--upstudy-font-primary);
+}
+.upstudy-login-form-inner input:-webkit-autofill, .upstudy-login-form-inner input:-webkit-autofill:hover, .upstudy-login-form-inner input:-webkit-autofill:focus, .upstudy-login-form-inner input:-webkit-autofill:active {
+    -webkit-box-shadow: 0 0 0 30px white inset !important;
+}
+.upstudy-login-form-inner input::placeholder {
+    color: var(--upstudy-color-body);
+}
+.upstudy-login-form-inner .upstudy-login-item {
+    margin-bottom: 30px;
+}
+.upstudy-login-form-inner .remember-me-with-register {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+}
+.upstudy-login-form-inner input[type="checkbox"].remember-user {
+    display: none;
+}
+.upstudy-login-form-inner span.remember-me-text {
+    position: relative;
+    color: var(--upstudy-heading-color);
+    font-size: 16px;
+    line-height: 24px;
+}
+.upstudy-login-form-inner .lost_password {
+    position: relative;
+    color: var(--upstudy-primary-color);
+    font-size: 16px;
+    line-height: 24px;
+    margin-left: 15px;
+}
+.upstudy-login-form-inner .lost_password:hover {
+    color: var(--upstudy-color-secondary);
+}
+.upstudy-login-form-inner span.remember-me-text:before {
+    background: #fff;
+    color: var(--upstudy-primary-color);
+    width: 17px;
+    height: 17px;
+    min-width: 17px;
+    line-height: 17px;
+    text-align: center;
+    justify-content: center;
+    border: 1px solid var(--upstudy-color-border);
+    font-weight: bold;
+    display: inline-flex;
+    align-items: center;
+    margin-right: 10px;
+    margin-left: 0;
+    font-size: 0;
+    vertical-align: middle;
+    -webkit-transition: .1s;
+    -o-transition: .1s;
+    transition: .1s;
+    cursor: pointer;
+    border-radius: 2px;
+    -webkit-border-radius: 2px;
+    -moz-border-radius: 2px;
+    -ms-border-radius: 2px;
+    -o-border-radius: 2px;
+    content: "\eb7b";
+    font-family: remixicon !important;
+    font-style: normal;
+    pointer-events: auto;
+}
+.upstudy-login-form-inner input[type="checkbox"].remember-user:checked+span.remember-me-text:before {
+    font-size: 15px;
+    background: var(--upstudy-primary-color);
+    color: #fff;
+    border-color: var(--upstudy-primary-color);
+}
+.upstudy-login-form-inner .upstudy-login-register-button {
+    border-radius: 5px;
+    display: inline-block;
+    height: 50px;
+    line-height: 50px;
+    color: var(--upstudy-color-white);
+    background: var(--upstudy-primary-color);
+    padding: 0 30px;
+    transition: 0.4s;
+    font-family: var(--upstudy-font-primary) !important;
+    border: 0 none;
+    width: 100%;
+    text-align: center;
+    position: relative;
+}
+.upstudy-login-form-inner .upstudy-login-register-button.button-login {
+    margin-top: 24px;
+}
+.upstudy-login-form-inner input[type="submit"].upstudy-submit-button {
+    display: inline-block;
+    background: var(--upstudy-color-btn-bg);
+    border-color: var(--upstudy-color-btn-border);
+    color: var(--upstudy-color-btn-text);
+    color: #ffffff;
+    border-radius: 3px;
+    padding: 17px 30px;
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1;
+    transition: all 0.3s ease 0s;
+}
+.upstudy-login-form-inner .upstudy-login-register-wrapper {
+    position: relative;
+    display: inline-block;
+    z-index: 1;
+    width: 100%;
+}
+.upstudy-login-form-inner .upstudy-login-register-button:after {
+    content: "";
+    height: 100%;
+    width: 0;
+    background: var(--upstudy-primary-color);
+    border-radius: 5px;
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 0;
+    -webkit-transition: 0.4s;
+    transition: 0.4s;
+}
+.upstudy-login-form-inner .upstudy-login-register-button:hover:after {
+    left: 0;
+    width: 100%;
+}
+.upstudy-login-form-inner .upstudy-login-form-tab-wrapper {
+    display: flex;
+    justify-content: center;
+}
+.upstudy-login-form-inner .upstudy-login-form-tab {
+    background: #F2F2F2;
+    display: inline-flex;
+    border-radius: 3px;
+    font-size: 15px;
+    font-family: var(--upstudy-font-secondary);
+    font-weight: 600;
+    color: var(--upstudy-heading-color);
+}
+.upstudy-login-form-inner .upstudy-login-form-tab span {
+    padding: 0 33px;
+    height: 40px;
+    line-height: 41px;
+    cursor: pointer;
+    border-radius: 3px;
+}
+.upstudy-login-form-inner .upstudy-login-form-tab span.active {
+    background: var(--upstudy-heading-color);
+    color: var(--upstudy-color-white);
+}
+.upstudy-login-form-inner .upstudy-login-form-tab span.login-item {
+    border-radius: 3px 0 0 3px;
+}
+.upstudy-login-form-inner .upstudy-login-form-tab span.register-item {
+    border-radius: 0 3px 3px 0;
+}
+.upstudy-login-form-inner .upstudy-register-box-text, .upstudy-login-form-inner .upstudy-login-box-text {
+    text-align: center;
+    margin-top: 42px;
+    margin-bottom: 42px;
+}
+.upstudy-login-form-inner .upstudy-register-box-text h3, .upstudy-login-form-inner .upstudy-login-box-text h3 {
+    font-size: 28px;
+    line-height: 40px;
+    color: var(--upstudy-heading-color);
+    font-family: var(--upstudy-font-secondary);
+    margin-bottom: 0;
+}
+.upstudy-login-form-inner .upstudy-login-text, .upstudy-login-form-inner .upstudy-register-text {
+    font-size: 15px;
+    line-height: 24px;
+    color: var(--upstudy-heading-color);
+    margin-top: 5px;
+}
+.upstudy-login-form-inner #upstudy-login-form-trigger, .upstudy-login-form-inner #upstudy-register-form-trigger {
+    color: var(--upstudy-primary-color);
+    cursor: pointer;
+}
+@media only screen and (max-width: 575px) {
+    .upstudy-login-form-popup .upstudy-login-form-content {
+        max-width: 100%;
+        padding: 30px;
+    }
+    .upstudy-login-form-inner .upstudy-register-box-text, .upstudy-login-form-inner .upstudy-login-box-text {
+        margin-top: 25px;
+        margin-bottom: 25px;
+    }
+    .upstudy-login-form-inner .upstudy-register-box-text h3, .upstudy-login-form-inner .upstudy-login-box-text h3 {
+        font-size: 20px;
+        line-height: 30px;
+    }
+    .upstudy-login-form-popup .upstudy-login-popup-close {
+        right: 15px;
+    }
+}
+/*== Login Join Addon ==*/
+
+.login-join ul {
+    list-style: none;
+    display: inline-block;
+    margin-bottom: 0;
+    padding-left: 0;
+}
+.login-join ul li {
+    color: var(--upstudy-color-body);
+    font-size: 15px;
+    display: inline-block;
+}
+.login-join li.top-seperator {
+    padding-left: 3px;
+    padding-right: 3px;
+}
+.login-join .login-register ul li a {
+    color: var(--upstudy-color-body);
+    text-decoration: none;
+    font-size: 15px;
+    list-style: none;
+    display: inline-block;
+}
+.login-join a {
+    color: var(--upstudy-color-body);
+    font-size: 15px;
+}
+.login-join .upstudy-custom-user-profile {
+    display: inline-block;
+}
+.login-join .login-register.logout {
+    display: inline-block;
+}
+.upstudy-logotype-container h1 {
+    margin: 0;
+    font-size: 40px;
+}

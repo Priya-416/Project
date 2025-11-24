@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login | EduManage</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+  <style>
+    body {
+      background-color: #f8f9fa;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    nav { z-index: 1000; }
+    main { flex: 1; display: flex; justify-content: center; align-items: center; padding: 40px 20px; }
+    .login-container { max-width: 420px; width: 100%; padding: 25px; background: white; box-shadow: 0 0 15px rgba(0,0,0,0.12); border-radius: 10px; transition: all 0.3s ease; }
+    .form-control:focus { box-shadow: 0 0 10px rgba(13, 110, 253, 0.5); border-color: #0d6efd; }
+    footer { background: linear-gradient(135deg,#0d6efd,#0a58ca); color: white; padding: 40px 0 20px 0; }
+    footer a { color: white; text-decoration: none; transition: all 0.3s; }
+    footer a:hover { color: #ffdf5d; text-decoration: underline; }
+    #backToTop { position: fixed; bottom: 20px; right: 20px; display: none; width: 45px; height: 45px; font-weight: bold; border-radius: 50%; box-shadow: 0 2px 8px rgba(0,0,0,0.3); transition: all 0.3s ease-in-out; }
+    #backToTop:hover { transform: scale(1.1); }
+    .password-toggle { position: absolute; right: 10px; top: 38px; cursor: pointer; color: #6c757d; }
+    .strength-meter { height: 5px; border-radius: 4px; margin-top: 4px; }
+  </style>
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+  <div class="container">
+    <a class="navbar-brand fw-bold" href="index.html">Greenfield College</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item"><a class="nav-link" href="Index.html">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="About.html">About</a></li>
+        <li class="nav-item"><a class="nav-link" href="Contact.html">Contact</a></li>
+        <li class="nav-item"><a class="nav-link active" href="Login.html">Login</a></li>
+        <li class="nav-item"><a class="nav-link" href="Registration.html">Register</a></li>
+        <li class="nav-item"><a class="nav-link" href="Students.html">Student</a></li>
+        <li class="nav-item"><a class="nav-link" href="Teachers.html">Teachers</a></li>
+        <li class="nav-item"><a class="nav-link" href="Fees.html">Fees</a></li>
+        <li class="nav-item"><a class="nav-link" href="Exam.html">Exam</a></li>
+        <li class="nav-item"><a class="nav-link" href="Dashboard.html">Dashboard</a></li>
+        <li class="nav-item"><a class="nav-link" href="Admin.html">Admin</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- Main Content -->
+<main>
+  <div class="login-container">
+    <h3 class="text-center mb-4">Login to Greenfield College</h3>
+    <div id="alertBox"></div>
+    <form id="loginForm" novalidate>
+      <div class="mb-3">
+        <label class="form-label">Email Address</label>
+        <input type="email" class="form-control" id="loginEmail" name="email" placeholder="Enter your email" required>
+      </div>
+      <div class="mb-3 position-relative">
+        <label class="form-label">Password</label>
+        <input type="password" class="form-control" id="loginPassword" name="password" placeholder="Enter your password" required>
+        <i class="bi bi-eye-slash password-toggle" id="togglePassword"></i>
+        <div class="strength-meter bg-light" id="strengthBar"></div>
+      </div>
+      <button type="submit" class="btn btn-primary w-100" id="loginBtn">
+        <span id="loginBtnText">Login</span>
+        <span id="loginSpinner" class="spinner-border spinner-border-sm d-none"></span>
+      </button>
+      <p class="text-center mt-3">
+        Don't have an account? <a href="Registration.html">Register here</a>
+      </p>
+    </form>
+  </div>
+</main>
+
+<!-- Footer -->
+<footer class="site-footer mt-5 text-white">
+  <div class="container py-5">
+    <div class="row gy-4">
+      <div class="col-md-4">
+        <h4 class="fw-bold">Greenfield College</h4>
+        <p class="small text-light">Smart solutions for schools & colleges. Simplify administration and enhance learning experience.</p>
+        <div class="mt-2">
+          <a href="#" class="btn btn-outline-light btn-sm me-1" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
+          <a href="#" class="btn btn-outline-light btn-sm me-1" aria-label="Twitter"><i class="bi bi-twitter"></i></a>
+          <a href="#" class="btn btn-outline-light btn-sm" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
+        </div>
+      </div>
+      <div class="col-md-2">
+        <h5>Quick Links</h5>
+        <ul class="list-unstyled small">
+          <li><a href="Index.html" class="text-light">Home</a></li>
+          <li><a href="About.html" class="text-light">About</a></li>
+          <li><a href="Contact.html" class="text-light">Contact</a></li>
+          <li><a href="Dashboard.html" class="text-light">Dashboard</a></li>
+        </ul>
+      </div>
+      <div class="col-md-3">
+        <h5>Contact Us</h5>
+        <p class="small mb-1"><i class="bi bi-geo-alt-fill"></i> 123, Main Street, City, Country</p>
+        <p class="small mb-1"><i class="bi bi-telephone-fill"></i> <a href="tel:+919876543210" class="text-light">+91 98765 43210</a></p>
+        <p class="small"><i class="bi bi-envelope-fill"></i> <a href="mailto:support@edumanage.com" class="text-light">support@edumanage.com</a></p>
+      </div>
+      <div class="col-md-3">
+        <h5>Newsletter</h5>
+        <p class="small text-light">Subscribe to get latest updates about courses & events.</p>
+        <form class="d-flex gap-2" onsubmit="subscribeNewsletter(event)">
+          <input type="email" class="form-control form-control-sm" placeholder="Your email" required>
+          <button class="btn btn-sm btn-light" type="submit">Subscribe</button>
+        </form>
+      </div>
+    </div>
+    <div class="footer-bottom mt-4 pt-3 border-top border-light d-flex flex-column flex-md-row justify-content-between small text-light">
+      <div>© <span id="currentYear"></span> EduManage. All Rights Reserved.</div>
+      <div>
+        <a href="#" class="text-light me-2">Privacy</a>|
+        <a href="#" class="text-light mx-2">Terms</a>|
+        <a href="#" class="text-light ms-2">Sitemap</a>
+      </div>
+    </div>
+  </div>
+  <button id="backToTop" class="btn btn-success">↑</button>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+  const alertBox = document.getElementById('alertBox');
+  const loginBtn = document.getElementById("loginBtn");
+  const loginBtnText = document.getElementById("loginBtnText");
+  const loginSpinner = document.getElementById("loginSpinner");
+
+  function showAlert(message, type = 'danger', timeout = 4000) {
+    alertBox.innerHTML = `<div class="alert alert-${type} text-center" role="alert">${message}</div>`;
+    if (timeout) setTimeout(()=> { alertBox.innerHTML = ''; }, timeout);
+  }
+
+  // Current year
+  document.getElementById('currentYear').textContent = new Date().getFullYear();
+
+  // Back to top
+  const backBtn = document.getElementById('backToTop');
+  window.addEventListener('scroll', () => {
+    backBtn.style.display = window.scrollY > 300 ? 'block' : 'none';
+  });
+  backBtn.addEventListener('click', () => window.scrollTo({ top:0, behavior:'smooth' }));
+
+  // Newsletter subscription
+  function subscribeNewsletter(e){
+    e.preventDefault();
+    const email = e.target.querySelector('input[type="email"]').value;
+    alert('Thanks! ' + email + ' has been subscribed (demo).');
+    e.target.reset();
+  }
+
+  // Toggle password visibility
+  const togglePassword = document.getElementById("togglePassword");
+  const passwordInput = document.getElementById("loginPassword");
+  togglePassword.addEventListener("click", () => {
+    const type = passwordInput.type === "password" ? "text" : "password";
+    passwordInput.type = type;
+    togglePassword.classList.toggle("bi-eye");
+    togglePassword.classList.toggle("bi-eye-slash");
+  });
+
+  // Password strength meter
+  const strengthBar = document.getElementById("strengthBar");
+  passwordInput.addEventListener("input", () => {
+    const val = passwordInput.value;
+    let strength = 0;
+    if (val.length >= 6) strength++;
+    if (/[A-Z]/.test(val)) strength++;
+    if (/[0-9]/.test(val)) strength++;
+    if (/[^A-Za-z0-9]/.test(val)) strength++;
+    strengthBar.className = "strength-meter";
+    if (strength === 0) strengthBar.style.width = "0";
+    else if (strength <= 1) { strengthBar.style.width = "25%"; strengthBar.style.background = "red"; }
+    else if (strength === 2) { strengthBar.style.width = "50%"; strengthBar.style.background = "orange"; }
+    else if (strength === 3) { strengthBar.style.width = "75%"; strengthBar.style.background = "#ffc107"; }
+    else { strengthBar.style.width = "100%"; strengthBar.style.background = "green"; }
+  });
+
+  // Retrieve stored users
+  function getStoredUsers() {
+    const possibleKeys = ['users','registeredUsers','registered_users','usersList','edu_users','user','appUsers'];
+    let items = [];
+    for (const key of possibleKeys) {
+      const raw = localStorage.getItem(key);
+      if (!raw) continue;
+      try {
+        const parsed = JSON.parse(raw);
+        if (Array.isArray(parsed)) items = items.concat(parsed);
+        else if (parsed && typeof parsed === 'object') {
+          if (Array.isArray(parsed.users)) items = items.concat(parsed.users);
+          else items.push(parsed);
+        }
+      } catch {}
+    }
+    const normalized = items.map(u => {
+      if (!u || typeof u !== 'object') return null;
+      const email = (u.email || u.gmail || u.userEmail || u.username || u.name || '') + '';
+      const password = (u.password || u.pwd || u.pass || u.userPassword || '') + '';
+      return { email: email.trim().toLowerCase(), password };
+    }).filter(Boolean).filter(u => u.email);
+    const map = new Map();
+    normalized.forEach(u => { if(!map.has(u.email)) map.set(u.email, u); });
+    return Array.from(map.values());
+  }
+
+  // Handle login
+  const form = document.getElementById('loginForm');
+  form.addEventListener('submit', function(e) {
+    e.preventDefault();
+    const emailInput = document.getElementById('loginEmail').value.trim().toLowerCase();
+    const passwordVal = passwordInput.value;
+
+    if (!emailInput || !passwordVal) {
+      showAlert('Please enter both email and password.', 'warning');
+      return;
+    }
+
+    loginBtn.disabled = true;
+    loginSpinner.classList.remove("d-none");
+    loginBtnText.textContent = "Logging in...";
+
+    setTimeout(() => {
+      const users = getStoredUsers();
+      if (users.length === 0) {
+        showAlert('No registered user found. Please register first.', 'warning', 5000);
+      } else {
+        const matched = users.find(u => u.email === emailInput && u.password === passwordVal);
+        if (matched) {
+          showAlert('Login successful! Redirecting...', 'success', 2000);
+          localStorage.setItem('loggedInUser', JSON.stringify({ email: matched.email, loggedAt: new Date().toISOString() }));
+          setTimeout(() => { window.location.href = 'Dashboard.html'; }, 1000);
+        } else {
+          showAlert('Invalid Email or Password! Try again.', 'danger', 5000);
+        }
+      }
+      loginBtn.disabled = false;
+      loginSpinner.classList.add("d-none");
+      loginBtnText.textContent = "Login";
+    }, 800);
+  });
+</script>
+</body>
+</html>

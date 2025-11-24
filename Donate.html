@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NGO Donation</title>
+  
+  <!-- Bootstrap 4 CSS -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.0.0/dist/css/bootstrap.min.css">
+  
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+
+  <!-- External CSS -->
+  <link rel="stylesheet" href="Priya.css">
+
+  
+</head>
+<body>
+  <div class="container-fluid p-0">
+
+    <!-- Top Contact & Social -->
+    <div class="row bg-light py-2 px-3">
+      <div class="col-sm-3 d-flex align-items-center">
+        <i class="fa-solid fa-envelope text-primary mr-2"></i>
+        <span>contact@niitfoundation.org</span>
+      </div>
+      <div class="col-sm-6 text-center">
+        <button class="btn btn-success mr-2">Volunteer</button>
+        <button class="btn btn-success mr-2">Donate</button>
+        <button class="btn btn-success mr-2">Learn-LMS</button>
+        <button class="btn btn-success">Join Us</button>
+      </div>
+      <div class="col-sm-3 text-right">
+        <i class="fa-brands fa-facebook fs-4 mr-2 text-primary"></i>
+        <i class="fa-brands fa-linkedin fs-4 mr-2 text-primary"></i>
+        <i class="fa-brands fa-instagram fs-4 mr-2 text-danger"></i>
+        <i class="fa-brands fa-twitter fs-4 mr-2 text-info"></i>
+        <i class="fa-brands fa-youtube fs-4 text-danger"></i>
+      </div>
+    </div>
+
+    <!-- Navbar -->
+    <div class="row" style="background-color:#0077b6; height:100px;">
+      <div class="col-sm-2">
+        <img src="Image/logo.png" alt="Logo" height="95" class="p-2">
+      </div>
+      <div class="col-sm-10 d-flex align-items-center">
+        <ul class="nav">
+          <li class="nav-item"><a href="index.html" class="nav-link text-white">HOME</a></li>
+
+          <!-- ABOUT US -->
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle text-white" href="#" id="aboutDropdown" data-toggle="dropdown">ABOUT US</a>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-item" href="About.html">Vision & Mission</a></li>
+              <li><a class="dropdown-item" href="About.html">Board of Advise</a></li>
+              <li><a class="dropdown-item" href="About.html">Governing Body</a></li>
+              <li><a class="dropdown-item" href="About.html">Leadership Team</a></li>
+              <li><hr class="dropdown-divider"></li>
+              <li><a class="dropdown-item" href="#">Awards & Recognition</a></li>
+            </ul>
+          </li>
+
+          <!-- PROGRAMS -->
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle text-white" href="#" data-toggle="dropdown">PROGRAMS</a>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-item" href="#">Skill Development</a></li>
+              <li><a class="dropdown-item" href="#">Digital Literacy</a></li>
+              <li><a class="dropdown-item" href="#">Financial Literacy</a></li>
+              <li><a class="dropdown-item" href="#">School Programs</a></li>
+              <li><hr class="dropdown-divider"></li>
+              <li><a class="dropdown-item" href="#">NReach For NGOs</a></li>
+            </ul>
+          </li>
+
+          <!-- PARTNERS -->
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle text-white" href="#" data-toggle="dropdown">PARTNERS</a>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-item" href="#">Founding Partners</a></li>
+              <li><a class="dropdown-item" href="#">Placement Partners</a></li>
+              <li><hr class="dropdown-divider"></li>
+              <li><a class="dropdown-item" href="#">NGO Partners</a></li>
+            </ul>
+          </li>
+
+          <!-- RESOURCES -->
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle text-white" href="#" data-toggle="dropdown">RESOURCES</a>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-item" href="#">Impact Stories</a></li>
+              <li><a class="dropdown-item" href="#">Newsletters</a></li>
+              <li><a class="dropdown-item" href="#">Audit Reports</a></li>
+              <li><a class="dropdown-item" href="#">Annual Reports</a></li>
+            </ul>
+          </li>
+
+          <li class="nav-item"><a href="#" class="nav-link text-white">CONTACT US</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Donation Form -->
+    <div class="donation-box">
+      <h1>Donate to Our NGO</h1>
+      <form id="donationForm">
+        <label for="name">Full Name *</label>
+        <input type="text" id="name" name="name" class="form-control" required placeholder="Enter your full name">
+
+        <label for="email">Email *</label>
+        <input type="email" id="email" name="email" class="form-control" required placeholder="Enter your email">
+
+        <label for="phone">Phone *</label>
+        <input type="tel" id="phone" name="phone" class="form-control" required placeholder="Enter your phone number">
+
+        <label>Donation Amount *</label>
+        <div class="amount-options">
+          <input type="radio" id="amt500" name="amount" value="500" required>
+          <label for="amt500">₹500</label>
+
+          <input type="radio" id="amt1000" name="amount" value="1000">
+          <label for="amt1000">₹1000</label>
+
+          <input type="radio" id="amt2500" name="amount" value="2500">
+          <label for="amt2500">₹2500</label>
+
+          <input type="radio" id="amt5000" name="amount" value="5000">
+          <label for="amt5000">₹5000</label>
+        </div>
+
+        <label for="custom-amount">Custom Amount</label>
+        <input type="number" id="custom-amount" name="custom_amount" class="form-control" placeholder="Enter custom amount">
+
+        <label for="purpose">Purpose of Donation</label>
+        <select id="purpose" name="purpose" class="form-control">
+          <option value="general">General Fund</option>
+          <option value="education">Education</option>
+          <option value="health">Healthcare</option>
+          <option value="community">Community Development</option>
+        </select>
+
+        <label for="message">Message (optional)</label>
+        <textarea id="message" name="message" rows="3" class="form-control" placeholder="Write a short note..."></textarea>
+
+        <button type="submit">Donate Now</button>
+        <p class="note">Your donation will directly support our NGO programs and initiatives.</p>
+      </form>
+
+      <!-- UPI Payment Section -->
+      <div class="upi-box">
+        <h4>Pay via UPI</h4>
+        <p>Scan the QR code or click the button below to donate using UPI:</p>
+        <img src="Image/Upi.jpg" alt="UPI QR Code">
+        <p class="upi-id">UPI ID: <span>9696247645@postbank</span></p>
+        <a id="upiLink" href="upi://pay?pa=9696247645@postbank&pn=Your%20NGO&cu=INR" class="pay-btn">
+          Pay with UPI
+        </a>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <div class="row" style="background-color: #202020; color: white; padding: 30px 15px;">
+      <div class="col-sm-3">
+        <h5 style="color: #0077b6;">Get In Touch</h5>
+        <p>
+          NIIT Foundation <br>
+          8, Balaji Estate <br>
+          Kalkaji, New Delhi -110019 <br>
+          Contact: 011-45512650
+        </p>
+      </div>
+      <div class="col-sm-3">
+        <h5 style="color: #0077b6;">Get Involved</h5>
+        <p>Donate<br>Volunteer<br>Partnerships<br>Careers<br>Privacy Policy<br>Refund Policy<br>Terms of Use</p>
+      </div>
+      <div class="col-sm-3">
+        <h5 style="color: #0077b6;">Stay Connected</h5>
+        <i class="fa-brands fa-facebook mr-3" style="font-size: 22px;color: blue; "></i>
+        <i class="fa-brands fa-linkedin mr-3" style="font-size: 22px;color: blue; "></i>
+        <i class="fa-brands fa-instagram" style="font-size: 22px; color: red;"></i>
+      </div>
+      <div class="col-sm-3">
+        <h5 style="color: #0077b6;">Contact Us</h5>
+        <p><i class="fa-solid fa-phone"></i> 96962 47645</p>
+        <p><i class="fa-solid fa-envelope"></i> priyasingh@gmail.com</p>
+        <p><i class="fa-solid fa-location-dot"></i> Sector-E, Shantipuram, Phaphamau, Prayagraj, UP - 211013</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bootstrap JS -->
+  <script src="https://code.jquery.com/jquery-3.2.1.slim.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/popper.js@1.12.9/dist/umd/popper.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.0.0/dist/js/bootstrap.min.js"></script>
+
+  <!-- Dynamic UPI Link Script -->
+  <!-- <script>
+    function updateUPILink() {
+      let selectedAmount = document.querySelector('input[name="amount"]:checked');
+      let customAmount = document.getElementById('custom-amount').value;
+      let amount = customAmount ? customAmount : (selectedAmount ? selectedAmount.value : 0);
+      document.getElementById('upiLink').href = "upi://pay?pa=9696247645@postbank&pn=Your%20NGO&am=" + amount + "&cu=INR";
+    }
+    document.querySelectorAll('input[name="amount"]').forEach(radio => {
+      radio.addEventListener('change', updateUPILink);
+    });
+    document.getElementById('custom-amount').addEventListener('input', updateUPILink);
+  </script> -->
+</body>
+</html>
